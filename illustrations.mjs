@@ -1,7 +1,7 @@
-import {applyExample} from './examples.mjs?v=8';
-import {fromFable} from './model.mjs?v=8';
-import {dataSvg} from './assets.mjs?v=8';
-import {art} from './art/manifest.mjs?v=8';
+import {applyExample} from './examples.mjs?v=9';
+import {fromFable} from './model.mjs?v=9';
+import {dataSvg} from './assets.mjs?v=9';
+import {art} from './art/manifest.mjs?v=9';
 const cache=new Map();
 async function imageData(id){
   if(!cache.has(id))cache.set(id,fetch(new URL(art[id].file,import.meta.url)).then(r=>{if(!r.ok)throw new Error('Das Szenenbild konnte nicht geladen werden. Bitte erneut versuchen.');return r.blob();}).then(blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);})).catch(error=>{cache.delete(id);throw error;}));
@@ -22,6 +22,7 @@ export async function illustratedDefaults(p){
 }
 export async function illustratedProject(fable){
  const p=await illustratedDefaults(fromFable(fable));
+ for(const [id,name,key] of [['stadtrand','Zwischen Stadt und Wald','town-edge-v9'],['fuerstenhof','Am Fürstenhof','court-v9'],['stallhof','Auf dem Stallhof','stable-yard-v9'],['stallinnen','Im Pferdestall','stable-inside-v9']])p.backgrounds.push({id,name,imageDataUrl:await imageData(key)});
  p.backgrounds.push({id:'landstrasse',name:'Landstraße',imageDataUrl:await imageData('road-v2')});
  return applyExample(p,fable,await spriteLibrary());
 }

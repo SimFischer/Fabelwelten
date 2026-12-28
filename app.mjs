@@ -1,12 +1,12 @@
-import {addCharacter,duplicateCharacter,removeCharacter,addExpression,renameExpression,removeExpression,renderCharacterManager} from './characters.mjs?v=8';
-import {actorsAtLine,scenePreviewProject} from './staging.mjs?v=8';
-import {promptState, renderPromptBuilder, makePrompt, selectedEmotions} from './prompts.mjs?v=8';
-import {illustratedProject, illustratedDefaults, coverArt, heroArt} from './illustrations.mjs?v=8';
-import {animals,expressions,animalSvg,backgroundSvg,dataSvg,heroSvg} from './assets.mjs?v=8';
-import {fables,getFable,criteria} from './data.mjs?v=8';
-import {uid,clone,escapeHtml as e,emptyProject,fromFable,newSlide,makeCharacter,validateProject,removeSlide,filename} from './model.mjs?v=8';
-import {listWorks,putWork,getWork,deleteWork,readNotes,saveNotes} from './storage.mjs?v=8';
-import {mountPlayer,exportHtml} from './player.mjs?v=8';
+import {addCharacter,duplicateCharacter,removeCharacter,addExpression,renameExpression,removeExpression,renderCharacterManager} from './characters.mjs?v=9';
+import {actorsAtLine,scenePreviewProject} from './staging.mjs?v=9';
+import {promptState, renderPromptBuilder, makePrompt, selectedEmotions} from './prompts.mjs?v=9';
+import {illustratedProject, illustratedDefaults, coverArt, heroArt} from './illustrations.mjs?v=9';
+import {animals,expressions,animalSvg,backgroundSvg,dataSvg,heroSvg} from './assets.mjs?v=9';
+import {fables,getFable,criteria} from './data.mjs?v=9';
+import {uid,clone,escapeHtml as e,emptyProject,fromFable,newSlide,makeCharacter,validateProject,removeSlide,filename} from './model.mjs?v=9';
+import {listWorks,putWork,getWork,deleteWork,readNotes,saveNotes} from './storage.mjs?v=9';
+import {mountPlayer,exportHtml} from './player.mjs?v=9';
 
 const $=s=>document.querySelector(s);
 const main=$('#main');

@@ -107,3 +107,7 @@ In der Grundaufstellung und in jeder Regieanweisung kann `flipX` die Figur horiz
 Die Regie wird über beschriftete Schieberegler eingestellt. Position, Größe und Ebene können pro Zeile geändert oder auf den vorherigen Zustand zurückgesetzt werden. Die Vorschau bleibt beim Bearbeiten auf ausreichend hohen Bildschirmen sichtbar; beim Abspielen erfolgt eine Positionsänderung als Bewegung zur nächsten Dialogzeile. Prozentzahlen sind keine sichtbaren Bedienelemente mehr.
 
 Die jungen Bären verwenden vier separate hochauflösende Einzeldateien anstelle der alten Rasterausschnitte. Weide und Waldlichtung haben freie Standflächen, der berittene Gaul zeigt tatsächlich einen Reiter im Sattel. Alle Beispiel-Szenen wurden einschließlich ihrer Ausdruckswechsel geprüft. Figuren, Schauplatz und Text bleiben unabhängig bearbeitbar. Gespeicherte ältere Arbeiten werden nicht automatisch durch neue Beispiele ersetzt; frische Vorlagen werden über die Fabelbühne geöffnet.
+
+## Schauplatzwechsel als Beispiel
+
+Der Tanzbär beginnt auf dem Weg vom Stadttor in den Wald, tritt dann in der Waldlichtung auf und endet mit einem bildlichen Epilog am Fürstenhof. Die Bären treten in diesem Epilog nicht als wörtlich an den Hof versetzte Figuren auf. Das Füllen wechselt von der Weide auf den Stallhof, geht dort sichtbar auf und ab und kehrt danach zu einem anderen Pferd in den Stall zurück. Die Esel behalten den begründeten Wechsel von der Landstraße zur Thronterrasse. Alle Hintergründe bleiben unabhängig von den Figuren auswählbar.

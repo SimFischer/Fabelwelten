@@ -26,23 +26,23 @@ export function applyExample(p,f,library){
   p.slides[0].charactersOnStage.push(actor(mounted.id,70,37,'neutral'));
   const v=f.text.map(t=>t.split('\n'));
   p.slides[0].name='Der Wunsch';p.slides[0].dialogueLines=[line(null,v[0].slice(0,4).join('\n')),line(null,v[0].slice(4).join('\n'),direction(foal,'happy',29,25,true))];
-  p.slides[1].name='Der Zaum wird angelegt';p.slides[1].charactersOnStage.push(actor(rider.id,64,33));
-  p.slides[1].dialogueLines=[line(null,v[1].slice(0,2).join('\n')),line(null,v[1].slice(2,4).join('\n'),direction(foal,'tacked_neutral',29,26,true)),line(null,v[1].slice(4).join('\n'),direction(foal,'tacked_happy',34,26,true))];
-  p.slides[2].name='Das vermeintliche Glück';p.slides[2].charactersOnStage=[actor(foal.id,29,26,'tacked_happy',1,true),actor(horse.id,72,29,'neutral')];
+  p.slides[1].backgroundId='stallhof';p.slides[1].name='Der Zaum wird angelegt';p.slides[1].charactersOnStage.push(actor(rider.id,64,33));
+  p.slides[1].dialogueLines=[line(null,v[1].slice(0,2).join('\n')),line(null,v[1].slice(2,4).join('\n'),direction(foal,'tacked_neutral',29,26,true)),line(null,v[1].slice(4,6).join('\n'),direction(foal,'tacked_neutral',39,26,true)),line(null,v[1].slice(6,7).join('\n'),direction(foal,'tacked_happy',48,26,true)),line(null,v[1].slice(7).join('\n'),direction(foal,'tacked_happy',29,26,false))];
+  p.slides[2].backgroundId='stallinnen';p.slides[2].name='Zurück bei den anderen Pferden';p.slides[2].charactersOnStage=[actor(foal.id,29,26,'tacked_happy',1,true),actor(horse.id,72,29,'neutral')];
   p.slides[2].dialogueLines=[line(null,v[2].slice(0,4).join('\n')),line(null,v[2][4]),line(foal.id,v[2].slice(5,8).join('\n'),direction(foal,'tacked_happy',34,27,true))];
-  p.slides[3].name='Die Erkenntnis';p.slides[3].charactersOnStage=[actor(foal.id,29,26,'tacked_sad',1,true),actor(horse.id,72,29)];
+  p.slides[3].backgroundId='stallinnen';p.slides[3].name='Am nächsten Tag im Stall';p.slides[3].charactersOnStage=[actor(foal.id,29,26,'tacked_sad',1,true),actor(horse.id,72,29)];
   p.slides[3].dialogueLines=[line(null,v[2].slice(8,10).join('\n')),line(foal.id,v[2].slice(10,12).join('\n'),direction(foal,'tacked_sad',31,26,true)),line(foal.id,v[2].slice(12).join('\n'),direction(foal,'tacked_sad',33,26,true))];
-  p.slides[4].name='Vom Fall zur Lehre';p.slides[4].charactersOnStage=[actor(foal.id,48,26,'tacked_sad',1,true)];p.slides[4].dialogueLines=[line(null,v[3].slice(0,4).join('\n')),line(null,v[3].slice(4).join('\n'))];
+  p.slides[4].backgroundId='stallhof';p.slides[4].name='Vom Fall zur Lehre';p.slides[4].charactersOnStage=[actor(foal.id,48,26,'tacked_sad',1,true)];p.slides[4].dialogueLines=[line(null,v[3].slice(0,4).join('\n')),line(null,v[3].slice(4).join('\n'))];
  }
  if(f.id==='tanzbaer'){
   const bear=get('baer'),old=p.characters.find(c=>c.id==='baer-101');bear.name='Tanzbär';old.name='Alter Bär';old.sprites={...library.oldbear};
   p.slides.forEach(s=>{s.backgroundId='wald';s.charactersOnStage=[actor(bear.id,29,29,'neutral',1),actor(old.id,73,30,'neutral',0,true)];});
   const v=f.text[0].split('\n'),m=f.text[1].split('\n'),turn=v[6].indexOf('„Geh“');
-  p.slides[0].dialogueLines=[line(null,v.slice(0,2).join('\n'),direction(bear,'sad',28,29,false))];
+  p.slides[0].backgroundId='stadtrand';p.slides[0].charactersOnStage=[actor(bear.id,26,29,'sad',1)];p.slides[0].dialogueLines=[line(null,v[0],direction(bear,'sad',26,29,false)),line(null,v[1],direction(bear,'neutral',55,29,false))];
   p.slides[1].dialogueLines=[line(null,v.slice(2,4).join('\n'),direction(bear,'happy',34,30,false))];
   p.slides[2].charactersOnStage[0].expression='happy';p.slides[2].dialogueLines=[line(bear.id,v[4],direction(bear,'happy',34,30,false)),line(bear.id,v[5]+'\n'+v[6].slice(0,turn).trim(),direction(bear,'angry',38,30,false))];
   p.slides[3].charactersOnStage[0].expression='neutral';p.slides[3].dialogueLines=[line(old.id,v[6].slice(turn),direction(old,'skeptisch',69,31,true)),line(old.id,v.slice(7,9).join('\n'),direction(old,'streng',67,31,true)),line(old.id,v[9],direction(old,'streng',65,31,true))];
-  p.slides[4].charactersOnStage[0].expression='sad';p.slides[4].dialogueLines=[line(null,m.slice(0,3).join('\n')),line(null,m.slice(3,5).join('\n')),line(null,m.slice(5).join('\n'))];
+  p.slides[4].backgroundId='fuerstenhof';p.slides[4].charactersOnStage=[];p.slides[4].dialogueLines=[line(null,m.slice(0,3).join('\n')),line(null,m.slice(3,5).join('\n')),line(null,m.slice(5).join('\n'))];
  }
  return p;
 }

@@ -41,3 +41,11 @@ test('the three complete stagings display every original word in its original or
  const library={pferd:{neutral:'bare',tacked_neutral:'tack'},oldbear:{neutral:'old'}},norm=t=>t.replace(/\s+/g,' ').trim();
  for(const f of fables){const p=fromFable(f);p.characters.push({id:'treiber-0',sprites:{neutral:'driver'}});applyExample(p,f,library);assert.equal(norm(p.slides.flatMap(s=>s.dialogueLines.map(l=>l.text)).join(' ')),norm(f.text.join(' ')),f.id);}
 });
+test('location changes follow the fables and the foal visibly walks back and forth',()=>{
+ const library={pferd:{neutral:'a',tacked_neutral:'b'},oldbear:{neutral:'old'}};
+ for(const f of fables){const p=fromFable(f);p.characters.push({id:'treiber-0',sprites:{neutral:'human'}});applyExample(p,f,library);
+ if(f.id==='tanzbaer'){assert.deepEqual(p.slides.map(s=>s.backgroundId),['stadtrand','wald','wald','wald','fuerstenhof']);assert.equal(p.slides[0].charactersOnStage.length,1);assert.equal(p.slides[4].charactersOnStage.length,0);assert.ok(p.slides[0].dialogueLines[1].stageDirection.xPct>p.slides[0].dialogueLines[0].stageDirection.xPct);}
+ if(f.id==='fuellen'){assert.deepEqual(p.slides.map(s=>s.backgroundId),['wiese','stallhof','stallinnen','stallinnen','stallhof']);const moves=p.slides[1].dialogueLines.map(l=>l.stageDirection?.xPct).filter(x=>x!=null);assert.ok(moves.at(-2)>moves.at(-3)&&moves.at(-1)<moves.at(-2));}
+ if(f.id==='esel')assert.deepEqual(p.slides.map(s=>s.backgroundId),['landstrasse','olymp','olymp','olymp','olymp']);
+ }
+});
