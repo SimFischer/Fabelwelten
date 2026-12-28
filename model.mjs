@@ -1,5 +1,5 @@
-import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=11';
-import {criteria} from './data.mjs?v=11';
+import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=12';
+import {criteria} from './data.mjs?v=12';
 export const uid = () => globalThis.crypto?.randomUUID?.() || `fw-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export const clone = obj => JSON.parse(JSON.stringify(obj));
 export const escapeHtml = str => String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -69,16 +69,13 @@ export function validateProject(raw) {
     if(s.backgroundId!=null&&!bgIds.has(s.backgroundId))throw new Error('Ein Hintergrund-Verweis fehlt.');
     const result={id:checkedId(s.id),name:text(s.name,200),backgroundId:s.backgroundId||null,charactersOnStage:s.charactersOnStage.map(c=>{
       if(!c||!charIds.has(c.characterId))throw new Error('Eine Bühnenfigur fehlt in der Figurenliste.');
-      return {characterId:c.characterId,expression:text(c.expression,100)||'neutral',position:{xPct:number(c.position?.xPct,50,0,100),yPct:number(c.position?.yPct,85,0,100)},sizePct:number(c.sizePct,28,8,80),layer:number(c.layer,0,-10,10),flipX:!!c.flipX};
+      return {characterId:c.characterId,expression:text(c.expression,100)||'neutral',position:{xPct:number(c.position?.xPct,50,0,100),yPct:number(c.position?.yPct,85,0,100)},sizePct:number(c.sizePct,28,8,80),layer:number(c.layer,0,-10,10),flipX:!!c.flipX,visible:c.visible!==false};
     }),dialogueLines:s.dialogueLines.map(l=>{
       if(!l||l.speakerCharacterId!=null&&!charIds.has(l.speakerCharacterId))throw new Error('Eine sprechende Figur fehlt.');
       const line={speakerCharacterId:l.speakerCharacterId||null,text:text(l.text)};
-      if(l.stageDirection&&charIds.has(l.stageDirection.characterId)){
-        const d=l.stageDirection;line.stageDirection={characterId:d.characterId};
-        if(d.expression)line.stageDirection.expression=text(d.expression,100);
-        if(typeof d.flipX==='boolean')line.stageDirection.flipX=d.flipX;
-        for(const [key,min,max] of [['xPct',0,100],['yPct',0,100],['sizePct',8,80],['layer',-10,10]])if(typeof d[key]==='number'&&Number.isFinite(d[key]))line.stageDirection[key]=number(d[key],0,min,max);
-      }
+      const checkDirection=d=>{if(!d||!charIds.has(d.characterId))throw new Error('Eine Regiefigur fehlt.');const result={characterId:d.characterId};if(d.expression)result.expression=text(d.expression,100);for(const key of ['flipX','visible'])if(typeof d[key]==='boolean')result[key]=d[key];for(const [key,min,max] of [['xPct',0,100],['yPct',0,100],['sizePct',8,80],['layer',-10,10],['durationMs',0,5000]])if(typeof d[key]==='number'&&Number.isFinite(d[key]))result[key]=number(d[key],0,min,max);return result;};
+      if(l.stageDirection)line.stageDirection=checkDirection(l.stageDirection);
+      if(Array.isArray(l.stageDirections)){if(l.stageDirections.length>19)throw new Error('Maximal 20 Regieänderungen pro Zeile.');line.stageDirections=l.stageDirections.map(checkDirection);}
       return line;
     }),isEnding:!!s.isEnding,backgroundFitMode:s.backgroundFitMode==='stretch'?'stretch':'cover',backgroundPosition:{xPct:number(s.backgroundPosition?.xPct,50,0,100),yPct:number(s.backgroundPosition?.yPct,50,0,100)},sectionTitle:text(s.sectionTitle,200),settingReason:text(s.settingReason,6000),directionReason:text(s.directionReason,6000),colorTag:/^#[a-f0-9]{6}$/i.test(s.colorTag)?s.colorTag:undefined};
     if(s.nextSlideId){if(!slideIds.has(s.nextSlideId))throw new Error('Ein Szenenziel fehlt.');result.nextSlideId=s.nextSlideId;}
@@ -86,7 +83,7 @@ export function validateProject(raw) {
     return result;
   });
   const f=raw.fabelwelten||{};
-  return {characters:chars,backgrounds,slides,dialogueFontSizePx:number(raw.dialogueFontSizePx,24,14,48),fabelwelten:{version:1,title:text(f.title,200)||'Importierte Fabel',creators:text(f.creators,200),sourceId:text(f.sourceId,100),topic:text(f.topic,3000),roles:text(f.roles,5000),moral:text(f.moral,3000),point:text(f.point,3000),text:text(f.text),reflection:text(f.reflection,10000),checks:Object.fromEntries(criteria.map(([key])=>[key,!!f.checks?.[key]]))}};
+  return {characters:chars,backgrounds,slides,dialogueFontSizePx:number(raw.dialogueFontSizePx,24,14,48),fabelwelten:{version:1,title:text(f.title,200)||'Importierte Fabel',creators:text(f.creators,200),sourceId:text(f.sourceId,100),topic:text(f.topic,3000),roles:text(f.roles,5000),moral:text(f.moral,3000),point:text(f.point,3000),text:text(f.text),reflection:text(f.reflection,10000),checks:Object.fromEntries(criteria.map(([key])=>[key,!!f.checks?.[key]])),adaptationReason:text(f.adaptationReason,6000),supportLevel:f.supportLevel==='kurz'?'kurz':'vertieft',writingSteps:Object.fromEntries(['situation','wish','reply','turn','ending'].map(k=>[k,text(f.writingSteps?.[k],3000)])),partnerFeedback:Object.fromEntries(criteria.map(([key])=>[key,Object.fromEntries(['success','unclear','tip'].map(k=>[k,text(f.partnerFeedback?.[key]?.[k],3000)]))])),contributions:Array.isArray(f.contributions)?f.contributions.slice(0,30).map(c=>({name:text(c?.name,100),task:text(c?.task,3000),reflection:text(c?.reflection,3000)})):[],assessment:{scores:Object.fromEntries([['a',4],['b',4],['c',3],['d',4]].map(([k,max])=>[k,typeof f.assessment?.scores?.[k]==='number'?number(f.assessment.scores[k],0,0,max):null])),notes:Object.fromEntries(['a','b','c','d'].map(k=>[k,text(f.assessment?.notes?.[k],6000)])),feedback:text(f.assessment?.feedback,10000),teacher:text(f.assessment?.teacher,200),date:text(f.assessment?.date,30)}}};
 }
 export function removeSlide(project,id) {
   if(project.slides.length<=1)throw new Error('Mindestens eine Szene bleibt erhalten.');

@@ -1,3 +1,4 @@
+import {explainExample} from './example-notes.mjs?v=12';
 // Every displayed word comes from the supplied classroom text, in its original order.
 export function applyExample(p,f,library){
  const actor=(id,x,size,expression='neutral',layer=0,flipX=false)=>({characterId:id,expression,position:{xPct:x,yPct:89},sizePct:size,layer,flipX});
@@ -49,5 +50,5 @@ export function applyExample(p,f,library){
   court.directionReason='Der Hofmann tritt zunächst selbstgefällig auf. Bei den Versen über Kabalen und Gunst nähert er sich dem Fürsten und verbeugt sich. Die Schlussfrage bleibt Erzählertext: Das glänzende Auftreten wird als Abhängigkeit erkennbar. Die Verbeugung ist eine bildliche Deutung, keine zusätzlich erzählte Handlung.';
   court.dialogueLines=[line(null,m.slice(0,3).join('\n')),line(null,m.slice(3,5).join('\n'),direction(courtier,'verbeugt',43,29,false)),line(null,m.slice(5).join('\n'))];
  }
- return p;
+ return explainExample(p,f);
 }

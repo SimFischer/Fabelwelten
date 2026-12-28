@@ -1,5 +1,19 @@
 # Fabelwelten
 
+## Stand 12 · vollständiger Arbeits- und Abgabeweg
+
+- **Abgabe prüfen:** offene Planung, fehlende Bilder und Begründungen, leere Texte, widersprüchliche Enden, Erreichbarkeit und Bühnenränder. Hinweise lassen sich direkt im passenden Arbeitsschritt öffnen.
+- **Textvergleich:** Manuskript und Bühnenfassung nebeneinander; begründete Bearbeitungen bleiben möglich. Der Bühnentext kann nach Bestätigung als Manuskript übernommen werden.
+- **Dateien:** kompakter JSON-Download mit derselben 35-MB-Grenze wie der Import, Größenanzeige, Bereinigung ungenutzter Bilder und bestätigte WebP-Verkleinerung mit erhaltener Transparenz.
+- **Regie:** Figuren zusätzlich direkt ziehen und über den Eckgriff skalieren (auch mit Pfeiltasten), kompakte Vorschau, Auftritte/Abgänge, mehrere Figurenänderungen pro Textstelle und einstellbare Bewegungsdauer. Die bisherigen `stageDirection`-Einträge bleiben kompatibel; weitere Änderungen stehen in `stageDirections[]`.
+- **Schauplätze:** hinzufügen, benennen, beschreiben, Bild austauschen und entfernen; Bildausschnitt und Einpassung je Szene. Szenengruppen und Farbmarkierungen können bearbeitet werden.
+- **Schreiben und Zusammenarbeit:** freiwillige Planungsschritte mit kurzen oder vertieften Fragen, kriterienspezifisches Partnerfeedback und individuelle Gruppenbeiträge. Gemeinsames gleichzeitiges Online-Bearbeiten ist nicht enthalten.
+- **Bewertung:** gesonderter Lehrkraftbogen gemäß vorhandenem Fabel-Slam-Raster (4/4/3/4 Punkte), Kriterienbelege und Gesamtrückmeldung. Eine Summe erscheint erst bei vollständiger Bewertung. Der mündliche Vortrag wird gesondert beobachtet. Bewertungen sind editierbare Einträge in der Projektdatei, kein geschütztes Notenverwaltungssystem.
+- **Exporte:** Werkbericht mit veränderten Zwischenzuständen, Partnerfeedback und Einzelbeiträgen; gesonderter Bewertungs-PDF-Bericht; spielbare HTML; PPTX als statisches Storyboard sämtlicher Szenen mit lesbar aufgeteilten längeren Texten. Der PDF-Weg verwendet den Druckdialog des Browsers.
+- Die drei Beispielprojekte enthalten zusätzlich modellhafte Begründungen. Ihre vollständigen Originaltexte bleiben unverändert. Eigene neue Projekte werden nicht mit fertigen Deutungen ausgefüllt.
+
+`visible` ist bei Bühnenfiguren standardmäßig wahr. Regie kann `visible`, `durationMs` sowie die bisherigen Position-/Ausdrucksfelder verändern. Import, Vorschau, eigenständige HTML, PDF und PPTX verwenden dieselbe Reihenfolge der kumulativen Änderungen. Der ursprüngliche VN-Editor wertet diese Erweiterungen weiterhin nicht aus.
+
 **Fabeln erleben. Moral hinterfragen. Geschichten gestalten.**
 
 Eine eigenständige Website für die Fabeleinheit im Deutschunterricht des E-Jahrgangs. Ohne Anmeldung, KI-Dienst, externe Schriftarten oder Serverdatenbank.
