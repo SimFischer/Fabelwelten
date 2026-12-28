@@ -10,4 +10,12 @@ Bildkonzept und Prompts: detaillierte Gouache und feine Tusche, natürliche Tier
 - **backgrounds.jpg:** leere Waldlichtung, offene Thronterrasse, Weide, nächtlicher Wald, kleine Theaterbühne, Landstraße. Keine eingebauten Figuren, für eigene Inszenierungen.
 - **characters.webp:** acht freigestellte Figuren in vier Spalten und zwei Reihen: Esel, Zeus, Füllen, Tanzbär, Fuchs, Wolf, Eule, Löwe. Vollständige Körper und transparente Umgebung.
 
-Die Ausschnitte werden im Browser bzw. in eingebetteten SVG-Bildrahmen angezeigt. Projektdateien enthalten die Bilder und funktionieren unabhängig vom Webserver. Die vorbereitete Fabelbühne nutzt vollständige Szenen; das Atelier bietet zusätzlich beweglich platzierbare Einzelfiguren. Übergänge sind Einblendungen und Kamerabewegungen, keine vollständig animierten Figurenfilme.
+Die älteren vollständigen Szenenbilder dienen ausschließlich als Titelbilder, nicht als Bühnenbilder der Visual Novels. Alle drei Beispielinszenierungen und eigene Projekte kombinieren leere Hintergründe mit einzeln platzierten, freigestellten Figuren. Projektdateien enthalten die Bilder und funktionieren unabhängig vom Webserver. Übergänge, Ausdruckswechsel und Positionsänderungen sind durch die Regie pro Dialogzeile steuerbar; dies sind keine vollständig animierten Figurenfilme.
+
+- **sprites-main.webp:** Esel, Zeus, Pferd und Bär mit je vier Ausdrücken; vier Spalten, vier Reihen.
+- **sprites-support.webp:** Fuchs, Wolf, Eule und Löwe mit je vier Ausdrücken; vier Spalten, vier Reihen.
+- **sprites-driver.webp:** menschlicher Treiber mit vier Ausdrücken; zwei Spalten, zwei Reihen.
+- **sprites-horse.webp:** dasselbe Füllen ohne Zaumzeug und mit rotem Zaumzeug; neutral, traurig, glücklich und wütend; vier Spalten, zwei Reihen. Die erste Reihe wird vor dem Anlegen des Zaums verwendet.
+- **sprites-oldbear.webp:** eigenständig gezeichneter älterer Bär mit grauer Schnauze, in vier Haltungen; zwei Spalten, zwei Reihen. Er unterscheidet sich vom Tanzbären.
+
+Alle Figurenserien haben echte Transparenz. Die Zellen werden im Browser als einzelne Bilddaten ausgeschnitten; kleine abgetrennte Randreste benachbarter Zellen werden entfernt.

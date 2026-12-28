@@ -1,6 +1,7 @@
-import {fromFable} from './model.mjs?v=4';
-import {dataSvg} from './assets.mjs?v=4';
-import {art} from './art/manifest.mjs?v=4';
+import {applyExample} from './examples.mjs?v=6';
+import {fromFable} from './model.mjs?v=6';
+import {dataSvg} from './assets.mjs?v=6';
+import {art} from './art/manifest.mjs?v=6';
 const cache=new Map();
 async function imageData(id){
   if(!cache.has(id))cache.set(id,fetch(new URL(art[id].file,import.meta.url)).then(r=>{if(!r.ok)throw new Error('Das Szenenbild konnte nicht geladen werden. Bitte erneut versuchen.');return r.blob();}).then(blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);})).catch(error=>{cache.delete(id);throw error;}));
@@ -20,34 +21,14 @@ export async function illustratedDefaults(p){
   return p;
 }
 export async function illustratedProject(fable){
-  const p=await illustratedDefaults(fromFable(fable));
-  const esel=p.characters.find(c=>c.id.startsWith('esel-')),zeus=p.characters.find(c=>c.id.startsWith('zeus-'));
-  if(fable.id==='esel'){
-    const second={...esel,id:'esel-gruppe',name:'Zweiter Esel'};p.characters.push(second);
-    const actor=(id,x,size,expression='neutral',layer=0)=>({characterId:id,expression,position:{xPct:x,yPct:93},sizePct:size,layer});
-    p.backgrounds.push({id:'landstrasse',name:'Landstraße',imageDataUrl:crop(await imageData('backgrounds'),'backgrounds',5)});
-    p.slides[0].backgroundId='landstrasse';
-    p.slides[0].charactersOnStage=[actor(esel.id,25,33,'hurt',1),actor(second.id,48,30,'hurt',0),actor('treiber-0',77,29,'angry',2)];
-    p.slides.slice(1).forEach(s=>{s.backgroundId='olymp';s.charactersOnStage=[actor(esel.id,25,33,'sad',1),actor(second.id,45,29,'sad',0),actor(zeus.id,76,31,'neutral',2)];});
-    p.slides[1].dialogueLines[0].stageDirection={characterId:esel.id,expression:'sad',xPct:28,sizePct:36};
-    p.slides[2].dialogueLines[0].stageDirection={characterId:zeus.id,expression:'neutral',sizePct:35};
-    p.slides[3].dialogueLines[0].stageDirection={characterId:zeus.id,expression:'happy',sizePct:35};
-    p.slides[4].charactersOnStage.forEach(a=>{if(a.characterId!==zeus.id)a.expression='happy';});
-  }
-  if(fable.id==='tanzbaer'){
-    const bear=p.characters.find(c=>c.id.startsWith('baer-')),old=p.characters.find(c=>c.id==='baer-101');
-    bear.name='Tanzbär';old.name='Alter Bär';
-    p.slides.forEach((s,i)=>s.charactersOnStage.forEach(a=>{
-      a.expression=a.characterId===bear.id?([0,3].includes(i)?'sad':i===4?'neutral':'happy'):(i===3?'angry':'neutral');
-      a.sizePct=a.characterId===bear.id?35:32;
-      a.layer=a.characterId===bear.id?1:0;
-    }));
-  }
-  return p;
+ const p=await illustratedDefaults(fromFable(fable));
+ p.backgrounds.push({id:'landstrasse',name:'Landstraße',imageDataUrl:crop(await imageData('backgrounds'),'backgrounds',5)});
+ return applyExample(p,fable,await spriteLibrary());
 }
+
 let libraryPromise;
 async function spriteLibrary(){
-  return libraryPromise??=Promise.all(['sprites-main','sprites-support','sprites-driver'].map(async id=>{
+  return libraryPromise??=Promise.all(['sprites-main','sprites-support','sprites-driver','sprites-horse','sprites-oldbear'].map(async id=>{
     const src=await imageData(id),image=new Image();image.src=src;await image.decode();
     const meta=art[id],result=[];
     for(let i=0;i<meta.cols*meta.rows;i++){
@@ -57,13 +38,16 @@ async function spriteLibrary(){
       result.push(canvas.toDataURL('image/webp',.9));
     }
     return result;
-  })).then(([main,support,driver])=>{
+  })).then(([main,support,driver,horse,oldbear])=>{
     const library={};
     ['esel','zeus','pferd','baer','fuchs','wolf','eule','loewe','treiber'].forEach((name,i)=>{
       const set=i<4?main:i<8?support:driver,row=i<8?i%4:0;
       library[name]=Object.fromEntries(['neutral','sad','happy','angry'].map((key,j)=>[key,set[row*4+(name==='treiber'?[0,2,3,1][j]:j)]]));
       if(name==='esel'||name==='pferd')library[name].hurt=library[name].sad;
-    });return library;
+    });
+    library.pferd=Object.fromEntries(['neutral','sad','happy','angry'].flatMap((key,j)=>[[key,horse[j]],['tacked_'+key,horse[4+j]]]));library.pferd.hurt=library.pferd.sad;
+    library.oldbear=Object.fromEntries(['neutral','skeptisch','zustimmend','streng'].map((key,j)=>[key,oldbear[j]]));
+    return library;
   }).catch(error=>{libraryPromise=null;throw error;});
 }
 // Atlas cells may include tiny disconnected tips from a neighboring cell.

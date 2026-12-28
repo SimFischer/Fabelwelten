@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {emptyProject,clone,validateProject} from '../model.mjs';
+import {addCharacter,duplicateCharacter,removeCharacter,addExpression,renameExpression,removeExpression,missingSprite} from '../characters.mjs';
+import {actorsAtLine,scenePreviewProject} from '../staging.mjs';
+import {applyExample} from '../examples.mjs';
+import {fromFable} from '../model.mjs';
+import {fables} from '../data.mjs';
+test('character and expression management preserves stage and dialogue references',()=>{
+ const p=emptyProject(),id=addCharacter(p),c=p.characters.find(c=>c.id===id),s=p.slides[0];
+ c.name='Waschbär';addExpression(c,'skeptisch');assert.throws(()=>addExpression(c,'skeptisch'),/bereits/);
+ s.charactersOnStage=[{characterId:id,expression:'skeptisch',position:{xPct:25,yPct:90},sizePct:30}];s.dialogueLines=[{speakerCharacterId:id,text:'Ich zweifle.',stageDirection:{characterId:id,expression:'skeptisch',xPct:60}}];
+ renameExpression(p,id,'skeptisch','nachdenklich');assert.equal(s.charactersOnStage[0].expression,'nachdenklich');assert.equal(s.dialogueLines[0].stageDirection.expression,'nachdenklich');
+ const copyId=duplicateCharacter(p,id),copy=p.characters.find(c=>c.id===copyId);assert.notEqual(copyId,id);copy.sprites.neutral='different';assert.equal(c.sprites.neutral,missingSprite);
+ removeExpression(p,id,'nachdenklich');assert.equal(s.dialogueLines[0].stageDirection.expression,'neutral');assert.equal(s.charactersOnStage[0].expression,'neutral');assert.throws(()=>removeExpression(p,id,'neutral'),/Mindestens/);
+ removeCharacter(p,id);assert.equal(s.charactersOnStage.length,0);assert.equal(s.dialogueLines[0].speakerCharacterId,null);assert.equal(s.dialogueLines[0].text,'Ich zweifle.');assert.equal(s.dialogueLines[0].stageDirection,undefined);
+});
+test('custom expression names survive the project roundtrip',()=>{
+ const p=emptyProject(),id=addCharacter(p),c=p.characters.find(c=>c.id===id);addExpression(c,'__proto__');const q=validateProject(JSON.parse(JSON.stringify(p)));assert.equal(q.characters.find(c=>c.id===id).sprites.__proto__,missingSprite);
+});
+test('editor preview applies cumulative direction without changing the base positions',()=>{
+ const p=emptyProject(),s=p.slides[0],id=p.characters[0].id;s.charactersOnStage=[{characterId:id,expression:'neutral',position:{xPct:20,yPct:90},sizePct:30,layer:0}];s.dialogueLines=[{text:'A',stageDirection:{characterId:id,expression:'angry'}},{text:'B',stageDirection:{characterId:id,xPct:60,sizePct:45,layer:4}},{text:'C'}];const before=clone(s);
+ assert.equal(actorsAtLine(s,-1)[0].expression,'neutral');assert.equal(actorsAtLine(s,0)[0].expression,'angry');assert.deepEqual(actorsAtLine(s,2)[0],{characterId:id,expression:'angry',position:{xPct:60,yPct:90},sizePct:45,layer:4});assert.deepEqual(s,before);
+});
+test('isolated scene playback retains direction, clamps its starting line and cannot leave the scene',()=>{
+ const p=emptyProject(),s=p.slides[1];s.dialogueLines=[{text:'A'},{text:'B',stageDirection:{characterId:p.characters[0].id,xPct:60}}];s.choices=[{text:'Weiter',targetSlideId:p.slides[0].id}];s.nextSlideId=p.slides[0].id;const before=clone(p),r=scenePreviewProject(p,1,100);
+ assert.equal(r.startLine,1);assert.equal(r.project.slides.length,1);assert.equal(r.project.slides[0].id,s.id);assert.equal(r.project.slides[0].isEnding,true);assert.equal(r.project.slides[0].choices,undefined);assert.equal(r.project.slides[0].nextSlideId,undefined);assert.equal(r.project.slides[0].dialogueLines[1].stageDirection.xPct,60);assert.deepEqual(p,before);assert.equal(scenePreviewProject(p,1,-1).startLine,0);
+});
+test('example stagings preserve the texts and correctly distinguish the foal, horse and old bear',()=>{
+ const library={pferd:{neutral:'bare',sad:'bare-sad',happy:'bare-happy',angry:'bare-angry',tacked_neutral:'tack',tacked_happy:'tack-happy',tacked_sad:'tack-sad',tacked_angry:'tack-angry'},oldbear:{neutral:'old',sad:'old-sad',happy:'old-happy',angry:'old-angry'}};
+ for(const f of fables){const p=fromFable(f);p.characters.push({id:'treiber-0',name:'Treiber',sprites:{neutral:'human'}});applyExample(p,f,library);assert.equal(p.fabelwelten.text,f.text.join('\n\n'));assert.ok(p.slides.every(s=>s.dialogueLines.length));
+ if(f.id==='fuellen'){assert.equal(p.slides[0].charactersOnStage[0].expression,'neutral');assert.equal(p.slides[1].dialogueLines[1].stageDirection.expression,'tacked_neutral');assert.ok(p.slides[2].charactersOnStage.some(a=>a.characterId==='gaul-0'));assert.ok(p.slides.every(s=>!s.charactersOnStage.some(a=>a.characterId.startsWith('esel-'))));}
+ if(f.id==='tanzbaer'){assert.equal(p.characters.find(c=>c.id==='baer-101').sprites.neutral,'old');assert.equal(p.slides[4].dialogueLines.map(l=>l.text).join('\n'),f.text[1]);}
+ }
+});

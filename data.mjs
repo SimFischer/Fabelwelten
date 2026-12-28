@@ -209,6 +209,9 @@ Und desto tiefrer Sklaverei.`],
   "bridge": "Wald und Welt: Untersuche, ob der Wald als Raum möglicher Freiheit und die Welt als Raum gesellschaftlicher Dressur erscheinen. Beziehe die Hofkritik ein und prüfe die Grenzen dieser Gegenüberstellung. Gegenwartsbezug: Fähigkeiten, die Anerkennung bringen, aber Anpassung oder Abhängigkeit verlangen."
 }
 ];
+fables[1].scenes[1].name='Der Zaum wird angelegt';
+fables[1].scenes[2].name='Das vermeintliche Glück';fables[1].scenes[2].prompt='Wie zeigt sich der Stolz des Füllens? Was weiß es über die Funktion des Zaums noch nicht?';
+fables[1].scenes[3].name='Die Erkenntnis';fables[1].scenes[3].prompt='Welche Erfahrung widerlegt die ursprüngliche Deutung? Wer profitiert vom begehrten Status?';
 export const criteria = [
   ['rollen','Meine Tiere verkörpern erkennbare Eigenschaften oder gesellschaftliche Rollen.'],
   ['aufbau','Ausgangssituation, Konflikt, Rede/Gegenrede und Pointe greifen ineinander.'],

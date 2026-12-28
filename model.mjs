@@ -1,5 +1,5 @@
-import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=4';
-import {criteria} from './data.mjs?v=4';
+import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=6';
+import {criteria} from './data.mjs?v=6';
 export const uid = () => globalThis.crypto?.randomUUID?.() || `fw-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export const clone = obj => JSON.parse(JSON.stringify(obj));
 export const escapeHtml = str => String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -55,7 +55,7 @@ export function validateProject(raw) {
   const checkedId=v=>{if(typeof v!=='string'||!v||v.length>200||ids.has(v))throw new Error('Die Datei enthält fehlende oder doppelte Kennungen.');ids.add(v);return v;};
   const chars=raw.characters.map(c=>{
     if(!c||typeof c!=='object')throw new Error('Eine Figur ist beschädigt.');
-    const sprites={};
+    const sprites=Object.create(null);
     for(const [key,value] of Object.entries(c.sprites||{})) {if(Object.keys(sprites).length>=20)throw new Error('Zu viele Ausdrücke für eine Figur.');if(!safeImage(value))throw new Error('Bilder müssen als sichere Bilddaten in der Projektdatei enthalten sein.');sprites[text(key,100)]=value;}
     return {id:checkedId(c.id),name:text(c.name,100),color:/^#[a-f0-9]{6}$/i.test(c.color)?c.color:'#6e7f6a',description:text(c.description,3000),sprites};
   });

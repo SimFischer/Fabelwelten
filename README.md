@@ -68,7 +68,7 @@ Literarische Texte aus den bereitgestellten Unterrichtsfassungen der gemeinfreie
 
 Die Farben und Cambria-Typografie orientieren sich an der Fabel-Slam-Präsentation der Lehrkraft. Originale Vektorgrafiken werden in `assets.mjs` erzeugt. Projektstruktur und Abspielverhalten sind an den vorhandenen Editor angepasst, dessen Originaldateien unverändert bleiben. Keine fremden Unterrichtskommentare, Präsentationen oder personenbezogenen Angaben sind Teil der Website.
 
-GitHub Pages kann technische Zugriffsdaten verarbeiten. Fabelwelten selbst nutzt kein Tracking und übermittelt keine Eingaben. Hinweise und Quellen sind auch direkt auf der Website zugänglich.
+GitHub Pages kann technische Zugriffsdaten verarbeiten. Fabelwelten selbst nutzt kein Tracking und übermittelt keine Eingaben. 
 
 
 ## Getrennte Visual-Novel-Ebenen
@@ -81,3 +81,13 @@ Die vollständigen Szenenbilder der früheren Version werden in der Fabelbühne 
 
 Im Atelier unter KI-Prompts, über die Bildwerkstatt-Verknüpfungen oder direkt über #bildwerkstatt erreichbar, auch ohne geöffnetes Projekt. Vorlagen für Figuren und figurenfreie Bühnenbilder. Ausgefüllt werden Motiv, Ausdrucksvarianten, feste Merkmale, Blickrichtung und Bildstil bzw. Schauplatz, Licht und Stimmung. Ausgabe als bearbeitbarer Text mit Kopieren und TXT-Download. Figurenprompts verlangen separate PNG-Dateien mit Alphakanal und konsistenter Identität; Einzelprompts je Gefühl sind auswählbar. Bühnenbildprompts verlangen freie Spielfläche und enthalten keine Figuren. Hier werden ausschließlich Texte lokal vorbereitet, keine Bilder erzeugt oder Daten an einen KI-Anbieter übertragen. Bei verweigertem Clipboard-Zugriff wird der Text zum manuellen Kopieren markiert. Eigene Ergänzungen im fertigen Prompt lassen sich über Aus Angaben neu erstellen auf die Formularvorlage zurücksetzen.
 
+
+## Figuren und Regie prüfen
+
+Im Atelier unter **Figuren**: eigene Figuren erstellen, benennen, duplizieren und entfernen; eigene Ausdrücke hinzufügen, umbenennen, mit Bildern versehen und entfernen. Umbenennen aktualisiert alle Szenen und Regieanweisungen. Entfernen einer Figur erhält ihre Dialogtexte als Erzählertext. Ein neues Ausdrucksfeld zeigt einen Platzhalter, bis ein Bild hochgeladen wird.
+
+Unter **Inszenieren** zeigt „Auf der Bühne anzeigen“ die Grundaufstellung oder die fertige Aufstellung zu einer Dialogzeile einschließlich aller bis dahin wirksamen Regie. Text-, Sprecher- und Regieänderungen wählen die betroffene Zeile unmittelbar aus. „Diese Szene abspielen“ spielt die aktuelle Szene von vorn, „Ab gewählter Zeile“ beginnt an der Auswahl. Die isolierte Vorschau endet am Szenenende; Entscheidungen und Szenenverknüpfungen werden über „Gesamte Fabel“ geprüft. Das Originalprojekt wird für diese Vorschau nicht verändert.
+
+Die Beispielprojekte zeigen getrennte Bühnenbilder und Figuren: Die Esel mit Treiber und später Zeus, das Füllen zunächst ohne und dann mit Zaumzeug und im Gespräch mit einem anderen Pferd, Lessings Tanzbär mit eigenständig gestaltetem altem Bären. Der literarische Originaltext bleibt daneben vollständig erhalten. Neue Beispielkopien enthalten die Änderungen; bereits gespeicherte Arbeiten werden nicht überschrieben.
+
+Regie je Dialogzeile (`stageDirection`) und Ebenen (`layer`) sind Fabelwelten-Erweiterungen des Projektformats. Der ursprüngliche Projekt-VN-Editor kann die Grundaufstellung und Dialoge lesen, berücksichtigt diese Erweiterungen jedoch nicht vollständig. Für das vollständige Abspielverhalten Fabelwelten oder den eigenständigen HTML-Export verwenden.
