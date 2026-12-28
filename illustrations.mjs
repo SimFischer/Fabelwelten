@@ -1,6 +1,6 @@
-import {fromFable} from './model.mjs?v=3';
-import {dataSvg} from './assets.mjs?v=3';
-import {art} from './art/manifest.mjs?v=3';
+import {fromFable} from './model.mjs?v=4';
+import {dataSvg} from './assets.mjs?v=4';
+import {art} from './art/manifest.mjs?v=4';
 const cache=new Map();
 async function imageData(id){
   if(!cache.has(id))cache.set(id,fetch(new URL(art[id].file,import.meta.url)).then(r=>{if(!r.ok)throw new Error('Das Szenenbild konnte nicht geladen werden. Bitte erneut versuchen.');return r.blob();}).then(blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);})).catch(error=>{cache.delete(id);throw error;}));
