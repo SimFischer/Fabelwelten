@@ -4,7 +4,7 @@ import {animals,expressions,animalSvg,backgroundSvg,dataSvg,heroSvg} from './ass
 import {fables,getFable,criteria} from './data.mjs?v=4';
 import {uid,clone,escapeHtml as e,emptyProject,fromFable,newSlide,makeCharacter,validateProject,removeSlide,filename} from './model.mjs?v=4';
 import {listWorks,putWork,getWork,deleteWork,readNotes,saveNotes} from './storage.mjs?v=4';
-import {mountPlayer,exportHtml} from './player.mjs?v=4';
+import {mountPlayer,exportHtml} from './player.mjs?v=5';
 
 const $=s=>document.querySelector(s);
 const main=$('#main');
