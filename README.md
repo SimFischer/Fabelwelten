@@ -1,0 +1,71 @@
+# Fabelwelten
+
+**Fabeln erleben. Moral hinterfragen. Geschichten gestalten.**
+
+Eine eigenständige Website für die Fabeleinheit im Deutschunterricht des E-Jahrgangs. Ohne Anmeldung, KI-Dienst, externe Schriftarten oder Serverdatenbank.
+
+## Die drei Bereiche
+
+- **Fabelbühne:** kurze, teilweise bearbeitete Inszenierungen von Lessings „Die Esel“ sowie Gellerts „Das Füllen“ und „Der Tanzbär“, mit Denkpausen und vollständigem Originaltext.
+- **Moralabor:** eigene Lehre formulieren, Textbelege auswählen und erläutern, ausdrücklich erfundene Gegenmodelle vergleichen, Bildebene und Sachebene verbinden. Keine automatische Bewertung freier Antworten.
+- **Slam-Atelier:** planen, schreiben, mit der Textlupe überarbeiten und in einer Visual Novel inszenieren. Figuren, Mimik, Position, Größe, Hintergründe, eigene Bilder, Dialoge und optionale Verzweigungen sind bearbeitbar.
+
+„Meine Werke“ enthält die lokalen Projekte. Die Lehrkraft kann eingesammelte Projektdateien importieren und nacheinander vorführen.
+
+## Starten
+
+Auf GitHub Pages: `https://simfischer.github.io/Fabelwelten/` (nach Aktivierung von Pages).
+
+Lokal mit Node.js ab Version 20:
+
+```sh
+npm start
+```
+
+Dann `http://127.0.0.1:4173` öffnen. Keine Installation von Paketen erforderlich. Wegen ES-Modulen die Website über einen Webserver öffnen, nicht durch Doppelklick auf `index.html`. Exportierte **Spiel-HTML-Dateien** sind dagegen für den direkten Offline-Aufruf vorgesehen.
+
+## Speichern und Abgeben
+
+1. Das Atelier speichert Projekte automatisch in IndexedDB auf diesem Browser/Gerät.
+2. Regelmäßig eine **Projektdatei (.vnproj.json)** herunterladen. Browserdaten können gelöscht werden und sind kein Backup.
+3. Die Projektdatei über den vereinbarten schulischen Abgabeweg an die Lehrkraft senden.
+4. Die Lehrkraft öffnet sie unter „Meine Werke → Projektdatei öffnen“. Ein Import erzeugt eine neue lokale Kopie und überschreibt keine andere Arbeit.
+5. „Spielbare HTML“ exportiert eine eigenständige Datei mit Bildern und Player, ohne externe Abhängigkeiten. Die exportierte HTML enthält die Inszenierung; für die weitere Bearbeitung die Projektdatei aufbewahren. Tablets führen HTML-Dateien in ihrer Dateivorschau nicht immer aus; dafür die Website-Vorschau nutzen.
+
+Es gibt keine zentrale Online-Speicherung, Übermittlung, Konten oder Klassenverwaltung. Auf gemeinsam genutzten Geräten gilt die Speicherung für dasselbe Browserprofil. Für die Abgabe keine unnötigen persönlichen Daten verwenden.
+
+## Kompatibilität zum bestehenden Editor
+
+Das Dateiformat verwendet die Kernstruktur aus [SimFischer/projekt-vn](https://github.com/SimFischer/projekt-vn):
+
+```text
+characters[]  id, name, color, sprites
+backgrounds[] id, name, imageDataUrl
+slides[]      id, name, backgroundId, charactersOnStage, dialogueLines,
+              choices?, nextSlideId?, isEnding?
+dialogueFontSizePx
+```
+
+Fabelwelten ergänzt `fabelwelten` mit Titel, Thema, Tierrollen, Lehre, Pointe, Manuskript, Reflexion und Textlupe. Der vorhandene Editor kann die Kernstruktur laden und abspielen, zeigt die zusätzlichen Planungsfelder jedoch nicht an. Beim Speichern in anderen Editoren können diese Zusatzfelder verloren gehen. Die Originaldatei aus Fabelwelten deshalb behalten.
+
+Bilder sind eingebettet. Beim Import werden Struktur, Referenzen, Größen und Bilddaten geprüft. Externe Bild-URLs und aktive SVG-Inhalte werden abgelehnt. Pro Projekt gelten maximal 150 Szenen, 60 Figuren, 60 Hintergründe; pro Szene höchstens 200 Dialogzeilen, 20 Figuren und 20 Entscheidungen. Importdateien maximal 35 MB. Neue Bilder werden lokal auf maximal 1600 Pixel Kantenlänge verkleinert.
+
+## Veröffentlichung
+
+In **Settings → Pages → Build and deployment → Source** einmal **GitHub Actions** wählen. Der Workflow `.github/workflows/pages.yml` führt Tests aus und veröffentlicht die statischen Dateien. Alternativ ist das Repository auch ohne Build-System per **Deploy from a branch → main / (root)** nutzbar; dann den Actions-Workflow deaktivieren, damit nicht zwei Veröffentlichungswege konkurrieren.
+
+## Prüfen
+
+```sh
+npm test
+```
+
+Die Tests prüfen Import und Roundtrip, eingebettete Bilder, ungültige Verweise, Dialog-/Entscheidungsabläufe, Szenenenden, das Entfernen von Szenen und das sichere Einbetten von Texten in die exportierte HTML-Datei. Der Entwicklungsserver ist nur an `127.0.0.1` gebunden.
+
+## Inhalte und Herkunft
+
+Literarische Texte aus den bereitgestellten Unterrichtsfassungen der gemeinfreien Originalwerke. „Der Tanzbär“ dieser Website ist von **Gellert**, nicht Lessing. Bühnenfassungen und erfundene Gegenmodelle sind gekennzeichnet. Die Aufgaben sind für diese Website neu formuliert; sie orientieren sich an der Unterrichtsplanung und Lessings Fabeltheorie. Die Textlupe übernimmt die inhaltlichen Kriterien der Fabel-Slam-Aufgabe, keine automatische Benotung.
+
+Die Farben und Cambria-Typografie orientieren sich an der Fabel-Slam-Präsentation der Lehrkraft. Originale Vektorgrafiken werden in `assets.mjs` erzeugt. Projektstruktur und Abspielverhalten sind an den vorhandenen Editor angepasst, dessen Originaldateien unverändert bleiben. Keine fremden Unterrichtskommentare, Präsentationen oder personenbezogenen Angaben sind Teil der Website.
+
+GitHub Pages kann technische Zugriffsdaten verarbeiten. Fabelwelten selbst nutzt kein Tracking und übermittelt keine Eingaben. Hinweise und Quellen sind auch direkt auf der Website zugänglich.
