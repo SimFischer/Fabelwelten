@@ -30,3 +30,15 @@ test('removing a scene cleans jumps and choices targeting it',()=>{
 test('standalone export escapes user content without running it and embeds the runtime',()=>{
   const p=emptyProject();p.fabelwelten.title='</title><script>alert(1)</script>';p.slides[0].dialogueLines[0].text='</script><script>window.pwned=1</script>';const html=exportHtml(p);assert.ok(html.includes('\\u003c/script>'));assert.equal((html.match(/<script>/g)||[]).length,1);assert.ok(html.includes('function playerRuntime'));assert.ok(html.includes('function advance'));assert.ok(html.includes('data:image/svg+xml'));assert.equal(filename('../../Meine Fabel!'),'meine-fabel');
 });
+test('per-line stage direction and front/back layer survive a project round-trip',()=>{
+  const p=emptyProject(),id=p.characters[0].id;
+  p.slides[0].charactersOnStage=[{characterId:id,expression:'neutral',position:{xPct:20,yPct:90},sizePct:25,layer:-3}];
+  p.slides[0].dialogueLines=[{speakerCharacterId:id,text:'Ich widerspreche.',stageDirection:{characterId:id,expression:'angry',xPct:65,yPct:92,sizePct:45,layer:4}}];
+  const imported=validateProject(JSON.parse(JSON.stringify(p)));
+  assert.deepEqual(imported.slides[0].dialogueLines[0].stageDirection,p.slides[0].dialogueLines[0].stageDirection);
+  assert.equal(imported.slides[0].charactersOnStage[0].layer,-3);
+});
+test('Tanzbär uses the supplied Lessing text and the Wald/Welt interpretation',()=>{
+  const f=fables.find(f=>f.id==='tanzbaer');assert.equal(f.author,'Gotthold Ephraim Lessing');assert.equal(f.year,'1753');
+  assert.equal(f.text.join('\n').split('\n').length,17);assert.match(f.text.join(' '),/Schmeichelei und List/);assert.match(f.bridge,/Wald und Welt/);
+});

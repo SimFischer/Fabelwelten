@@ -96,62 +96,118 @@ Und desto tiefrer Sklaverei.`],
     bridge:'Aufklärung: Erscheinung und tatsächlichen Nutzen unterscheiden. Gegenwartsbezug: Statussymbole oder begehrte Positionen, deren Abhängigkeiten erst bei näherer Prüfung sichtbar werden.'
   },
   {
-    id:'tanzbaer',title:'Der Tanzbär',author:'Christian Fürchtegott Gellert',year:'1759',genre:'Versfabel',
-    tag:'Können & Gruppendruck',time:'10–15 Min.',animals:['baer','baer'],setting:'wald',
-    intro:'Erst bewundert. Dann beneidet. Wie viel Unterschied verträgt die Gruppe?',
-    source:'Textfassung aus dem Unterrichtsmaterial „7M_Der_Tanzbaer“. Gemeint ist Gellerts Fabel, nicht Lessings gleichnamiger Text.',
-    text:[`Ein Bär, der lange Zeit sein Brot ertanzen müssen,
-Entrann und wählte sich den ersten Aufenthalt.
-Die Bären grüßten ihn mit brüderlichen Küssen,
-Und brummten freudig durch den Wald.
-Und wo ein Bär den andern sah:
-So hieß es: Petz ist wieder da!`,
-`Der Bär erzählte drauf, was er in fremden Landen
-Für Abenteuer ausgestanden,
-Was er gesehn, gehört, getan!
-Und fing, da er vom Tanzen redte,
-Als ging er noch an seiner Kette,
-Auf polnisch schön zu tanzen an.
-Die Brüder, die ihn tanzen sahn,
-Bewunderten die Wendung seiner Glieder,
-Und gleich versuchten es die Brüder;
-Allein anstatt, wie er, zu gehn:
-So konnten sie kaum aufrecht stehn,
-Und mancher fiel die Länge lang danieder.`,
-`Um desto mehr ließ sich der Tänzer sehn;
-Doch seine Kunst verdross den ganzen Haufen.
-Fort, schrieen alle, fort mit dir!
-Du Narr willst klüger sein, als wir?
-Man zwang den Petz, davonzulaufen.`,
-`Sei nicht geschickt, man wird dich wenig hassen,
-Weil dir dann jeder ähnlich ist;
-Doch je geschickter du vor vielen andern bist;
-Je mehr nimm dich in Acht, dich prahlend sehn zu lassen.
-Wahr ist’s, man wird auf kurze Zeit
-Von deinen Künsten rühmlich sprechen;
-Doch traue nicht, bald folgt der Neid,
-Und macht aus der Geschicklichkeit
-Ein unvergebliches Verbrechen.`],
-    glossary:'Petz: volkstümlicher Name für den Bären · auf polnisch: laut Unterrichtsvorlage Hinweis auf die Abrichtung von Tanzbären · Haufen: Schar · unvergeblich: unverzeihlich',
-    scenes:[
-      {name:'Die Rückkehr',setting:'wald',cast:['baer'],speaker:null,expression:'happy',text:'Die Bären grüßten ihn mit brüderlichen Küssen, / Und brummten freudig durch den Wald.',prompt:'Welche Erwartung weckt diese Begrüßung?'},
-      {name:'Die Vorführung',setting:'wald',cast:['baer','baer'],speaker:null,text:'Die Brüder, die ihn tanzen sahn, / Bewunderten die Wendung seiner Glieder.',prompt:'Welche Rolle spielt die Erinnerung an die Kette für deine Deutung?'},
-      {name:'Der Vergleich',setting:'wald',cast:['baer','baer'],speaker:null,text:'So konnten sie kaum aufrecht stehn, / Und mancher fiel die Länge lang danieder.',prompt:'Was verändert sich, sobald die anderen ihr eigenes Können vergleichen?'},
-      {name:'Der Ausschluss',setting:'nacht',cast:['baer','baer'],speaker:'baer',speakerIndex:1,expression:'angry',text:'Fort, schrieen alle, fort mit dir! / Du Narr willst klüger sein, als wir?',prompt:'Warum wird Können als Überheblichkeit angegriffen?'},
-      {name:'Die Warnung',setting:'nacht',cast:['baer'],speaker:null,expression:'sad',text:'Doch traue nicht, bald folgt der Neid, / Und macht aus der Geschicklichkeit / Ein unvergebliches Verbrechen.',prompt:'Wie verteilt der Schluss die Verantwortung zwischen Gruppe und Tänzer?'}
-    ],
-    question:'Wovor warnt Gellerts Fabel?',
-    readings:[
-      {title:'Vor dem Neid der Gruppe.',explain:'Bewunderung schlägt nach dem misslungenen Nachahmen in Ausschluss um. Belege den Wendepunkt und prüfe den Begriff „Verbrechen“.',quote:2},
-      {title:'Vor prahlerischer Selbstdarstellung.',explain:'Der Schluss warnt ausdrücklich vor dem Prahlen. Untersuche, ob die Warnung die Gruppe entlastet oder deren Verhalten umso schärfer sichtbar macht.',quote:3},
-      {title:'Vor erzwungener Gleichförmigkeit.',explain:'„Du Narr willst klüger sein, als wir?“ macht den Unterschied zum Vorwurf. Prüfe, wie aus sozialer Zugehörigkeit ein Anpassungsdruck wird.',quote:2}
-    ],
-    variants:[
-      {title:'Die Bären lernen gemeinsam',text:'Als die anderen hinfielen, hielt Petz inne. „Beginnen wir mit einem Schritt“, sagte er. Sie versuchten es erneut und halfen einander auf.',effect:'Erfundene Variante: Kooperation ersetzt den Vergleich. Die Gruppe bearbeitet den Unterschied, statt ihn durch Ausschluss zu beseitigen.'},
-      {title:'Petz verbirgt sein Können',text:'Petz sah die fallenden Bären und stolperte absichtlich. „Ich kann es auch nicht“, sagte er. Zufrieden nahmen sie ihn wieder in ihre Mitte.',effect:'Erfundene Variante: Zugehörigkeit wird durch Selbstverkleinerung erkauft. Formuliere, welche neue Kritik daraus entsteht.'}
-    ],
-    bridge:'Aufklärung: Selbstständigkeit und gesellschaftliche Anpassung ins Verhältnis setzen. Gegenwartsbezug: Umgang mit Leistung, Anerkennung und Ausgrenzung in Gruppen.'
-  }
+  "id": "tanzbaer",
+  "title": "Der Tanzbär",
+  "author": "Gotthold Ephraim Lessing",
+  "year": "1753",
+  "genre": "Versfabel",
+  "tag": "Kunst & Unfreiheit",
+  "time": "10–15 Min.",
+  "animals": [
+    "baer",
+    "baer"
+  ],
+  "setting": "wald",
+  "intro": "Der Kette entkommen. Doch ist der Tanz schon ein Zeichen von Freiheit?",
+  "source": "Von der Lehrkraft bereitgestellte Textfassung: Gotthold Ephraim Lessing, Der Tanzbär (1753). Fußnotenziffern aus dem Fließtext entfernt; Verse fortlaufend gezählt.",
+  "text": [
+    "Ein Tanzbär war der Kett’ entrissen,\nKam wieder in den Wald zurück,\nUnd tanzte seiner Schar ein Meisterstück\nAuf den gewohnten Hinterfüßen.\n„Seht“, schrie er, „das ist Kunst; das lernt man in der Welt.\nTut mir es nach, wenn’s euch gefällt,\nUnd wenn ihr könnt!“ „Geh“, brummt ein alter Bär,\n„Dergleichen Kunst, sie sei so schwer,\nSie sei so rar sie sei!\nZeigt deinen niedern Geist und deine Sklaverei.“",
+    "Ein großer Hofmann sein,\nEin Mann, dem Schmeichelei und List\nStatt Witz und Tugend ist;\nDer durch Kabalen steigt, des Fürsten Gunst erstiehlt,\nMit Wort und Schwur als Komplimenten spielt,\nEin solcher Mann, ein großer Hofmann sein,\nSchließt das Lob oder Tadel ein?"
+  ],
+  "glossary": "Schar: Artgenossen · rar: selten, besonders · Hofmann: Angehöriger des adeligen Hofes · Kabalen: geheime Intrigen · Gunst: Wohlwollen oder Unterstützung · Tadel: Kritik oder Vorwurf",
+  "scenes": [
+    {
+      "name": "Die Rückkehr",
+      "setting": "wald",
+      "cast": [
+        "baer",
+        "baer"
+      ],
+      "speaker": null,
+      "text": "Ein Tanzbär war der Kett’ entrissen, / Kam wieder in den Wald zurück.",
+      "prompt": "Welche Freiheit hat der Bär gewonnen? Was könnte dennoch von seiner Gefangenschaft bleiben?"
+    },
+    {
+      "name": "Das Meisterstück",
+      "setting": "wald",
+      "cast": [
+        "baer",
+        "baer"
+      ],
+      "speaker": null,
+      "text": "Und tanzte seiner Schar ein Meisterstück / Auf den gewohnten Hinterfüßen.",
+      "prompt": "Welche Bedeutung trägt das Wort „gewohnten“?"
+    },
+    {
+      "name": "Die Herausforderung",
+      "setting": "wald",
+      "cast": [
+        "baer",
+        "baer"
+      ],
+      "speaker": "baer",
+      "expression": "happy",
+      "text": "Seht, das ist Kunst; das lernt man in der Welt. Tut mir es nach, wenn’s euch gefällt, und wenn ihr könnt!",
+      "prompt": "Welchen Maßstab verwendet der Tanzbär? Wie setzt er Welt und Wald zueinander ins Verhältnis?"
+    },
+    {
+      "name": "Die Gegenrede",
+      "setting": "wald",
+      "cast": [
+        "baer",
+        "baer"
+      ],
+      "speaker": "baer",
+      "speakerIndex": 1,
+      "expression": "angry",
+      "text": "Dergleichen Kunst, sie sei so schwer, sie sei so rar sie sei! Zeigt deinen niedern Geist und deine Sklaverei.",
+      "prompt": "Warum wertet der alte Bär dieselbe Fähigkeit anders? Belege seine Kritik."
+    },
+    {
+      "name": "Der Blick auf den Hof",
+      "setting": "wald",
+      "cast": [
+        "baer",
+        "baer"
+      ],
+      "speaker": null,
+      "text": "Ein solcher Mann, ein großer Hofmann sein, / Schließt das Lob oder Tadel ein?",
+      "after": "Ein Mann, dem Schmeichelei und List statt Witz und Tugend ist: Welcher Zusammenhang besteht zwischen dem Tanzbären und dem Hofmann?",
+      "prompt": "Wie lenkt die rhetorische Frage das Urteil? Verbinde Bild- und Sachebene."
+    }
+  ],
+  "question": "Was macht die Kunst des Tanzbären für den alten Bären fragwürdig?",
+  "readings": [
+    {
+      "title": "Sie zeigt eingeübte Unterordnung.",
+      "explain": "Die Kette ist fort, die erlernte Bewegung bleibt. Untersuche das Verhältnis von äußerer Befreiung und fortwirkender Anpassung – besonders „gewohnten“ und „Sklaverei“.",
+      "quote": 0
+    },
+    {
+      "title": "Ihr Erfolg beruht auf falschen Maßstäben.",
+      "explain": "Die Übertragung auf den Hofmann stellt Schmeichelei und List dem Witz und der Tugend gegenüber. Untersuche, wodurch gesellschaftliches Ansehen zustande kommt und ob es Anerkennung verdient.",
+      "quote": 1
+    },
+    {
+      "title": "Sie stellt den Gegensatz von Wald und Welt zur Debatte.",
+      "explain": "Der Tanzbär behauptet die Überlegenheit dessen, was er „in der Welt“ gelernt hat. Prüfe, wie die Gegenrede diesen Maßstab umkehrt. Der Raumvergleich braucht konkrete Textbelege.",
+      "quote": 0
+    }
+  ],
+  "variants": [
+    {
+      "title": "Der Tanzbär prüft sein Können",
+      "text": "„Ich kann die Bewegung“, sagte der Tanzbär, „aber ich will wissen, wem sie diente.“ Er hielt inne, statt die anderen herauszufordern.",
+      "effect": "Erfundenes Gegenmodell: Der Protagonist hinterfragt seine Prägung selbst. Wie verändert sich dadurch die Funktion der Gegenrede?"
+    },
+    {
+      "title": "Der alte Bär bewundert nur die Schwierigkeit",
+      "text": "„So schwer und so selten!“, rief der alte Bär. „Dann muss diese Kunst wertvoll sein.“ Er fragte nicht nach ihrer Herkunft.",
+      "effect": "Erfundenes Gegenmodell: Schwierigkeit und Seltenheit gelten als hinreichende Wertmaßstäbe. Prüfe, welche Kritik des Originals dadurch verloren geht."
+    }
+  ],
+  "bridge": "Wald und Welt: Untersuche, ob der Wald als Raum möglicher Freiheit und die Welt als Raum gesellschaftlicher Dressur erscheinen. Beziehe die Hofkritik ein und prüfe die Grenzen dieser Gegenüberstellung. Gegenwartsbezug: Fähigkeiten, die Anerkennung bringen, aber Anpassung oder Abhängigkeit verlangen."
+}
 ];
 export const criteria = [
   ['rollen','Meine Tiere verkörpern erkennbare Eigenschaften oder gesellschaftliche Rollen.'],

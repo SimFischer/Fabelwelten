@@ -6,7 +6,7 @@ Eine eigenständige Website für die Fabeleinheit im Deutschunterricht des E-Jah
 
 ## Die drei Bereiche
 
-- **Fabelbühne:** kurze, teilweise bearbeitete Inszenierungen von Lessings „Die Esel“ sowie Gellerts „Das Füllen“ und „Der Tanzbär“, mit Denkpausen und vollständigem Originaltext.
+- **Fabelbühne:** kurze, teilweise bearbeitete Inszenierungen von Lessings „Die Esel“ sowie Gellerts „Das Füllen“ sowie Lessings „Der Tanzbär“ (1753), mit Denkpausen und vollständigem Originaltext.
 - **Moralabor:** eigene Lehre formulieren, Textbelege auswählen und erläutern, ausdrücklich erfundene Gegenmodelle vergleichen, Bildebene und Sachebene verbinden. Keine automatische Bewertung freier Antworten.
 - **Slam-Atelier:** planen, schreiben, mit der Textlupe überarbeiten und in einer Visual Novel inszenieren. Figuren, Mimik, Position, Größe, Hintergründe, eigene Bilder, Dialoge und optionale Verzweigungen sind bearbeitbar.
 
@@ -64,8 +64,15 @@ Die Tests prüfen Import und Roundtrip, eingebettete Bilder, ungültige Verweise
 
 ## Inhalte und Herkunft
 
-Literarische Texte aus den bereitgestellten Unterrichtsfassungen der gemeinfreien Originalwerke. „Der Tanzbär“ dieser Website ist von **Gellert**, nicht Lessing. Bühnenfassungen und erfundene Gegenmodelle sind gekennzeichnet. Die Aufgaben sind für diese Website neu formuliert; sie orientieren sich an der Unterrichtsplanung und Lessings Fabeltheorie. Die Textlupe übernimmt die inhaltlichen Kriterien der Fabel-Slam-Aufgabe, keine automatische Benotung.
+Literarische Texte aus den bereitgestellten Unterrichtsfassungen der gemeinfreien Originalwerke. „Der Tanzbär“ folgt der von der Lehrkraft nachgereichten Fassung von **Lessing (1753)**. Bühnenfassungen und erfundene Gegenmodelle sind gekennzeichnet. Die Aufgaben sind für diese Website neu formuliert; sie orientieren sich an der Unterrichtsplanung und Lessings Fabeltheorie. Die Textlupe übernimmt die inhaltlichen Kriterien der Fabel-Slam-Aufgabe, keine automatische Benotung.
 
 Die Farben und Cambria-Typografie orientieren sich an der Fabel-Slam-Präsentation der Lehrkraft. Originale Vektorgrafiken werden in `assets.mjs` erzeugt. Projektstruktur und Abspielverhalten sind an den vorhandenen Editor angepasst, dessen Originaldateien unverändert bleiben. Keine fremden Unterrichtskommentare, Präsentationen oder personenbezogenen Angaben sind Teil der Website.
 
 GitHub Pages kann technische Zugriffsdaten verarbeiten. Fabelwelten selbst nutzt kein Tracking und übermittelt keine Eingaben. Hinweise und Quellen sind auch direkt auf der Website zugänglich.
+
+
+## Getrennte Visual-Novel-Ebenen
+
+Die Fabelvorlagen verwenden figurenfreie Hintergründe und einzelne transparente Figuren. Jede Bibliotheksfigur besitzt mindestens vier Ausdrücke. Beim Esel und Füllen gibt es zusätzlich die Auswahl Geschunden / erschöpft. Figuren können in jeder Szene positioniert und skaliert sowie über ihre Ebene nach hinten oder vorne gelegt werden. Dialogzeilen können optional stageDirection mit characterId, expression, xPct, yPct, sizePct und layer enthalten. Diese Regie gilt ab der jeweiligen Zeile. Der Player hebt die sprechende Figur hervor und interpoliert Positions- und Größenänderungen. Die zusätzlichen Regiefelder werden nur in Fabelwelten ausgewertet; im ursprünglichen Editor bleiben Grundszene und Dialoge nutzbar.
+
+Die vollständigen Szenenbilder der früheren Version werden in der Fabelbühne nicht mehr als Hintergründe verwendet. Alte gespeicherte Kopien werden nicht automatisch verändert; die aktualisierte Vorlage von der Fabelbühne neu öffnen.

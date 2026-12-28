@@ -1,5 +1,5 @@
-import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=2';
-import {criteria} from './data.mjs?v=2';
+import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=3';
+import {criteria} from './data.mjs?v=3';
 export const uid = () => globalThis.crypto?.randomUUID?.() || `fw-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export const clone = obj => JSON.parse(JSON.stringify(obj));
 export const escapeHtml = str => String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -69,10 +69,16 @@ export function validateProject(raw) {
     if(s.backgroundId!=null&&!bgIds.has(s.backgroundId))throw new Error('Ein Hintergrund-Verweis fehlt.');
     const result={id:checkedId(s.id),name:text(s.name,200),backgroundId:s.backgroundId||null,charactersOnStage:s.charactersOnStage.map(c=>{
       if(!c||!charIds.has(c.characterId))throw new Error('Eine Bühnenfigur fehlt in der Figurenliste.');
-      return {characterId:c.characterId,expression:text(c.expression,100)||'neutral',position:{xPct:number(c.position?.xPct,50,0,100),yPct:number(c.position?.yPct,85,0,100)},sizePct:number(c.sizePct,28,8,80)};
+      return {characterId:c.characterId,expression:text(c.expression,100)||'neutral',position:{xPct:number(c.position?.xPct,50,0,100),yPct:number(c.position?.yPct,85,0,100)},sizePct:number(c.sizePct,28,8,80),layer:number(c.layer,0,-10,10)};
     }),dialogueLines:s.dialogueLines.map(l=>{
       if(!l||l.speakerCharacterId!=null&&!charIds.has(l.speakerCharacterId))throw new Error('Eine sprechende Figur fehlt.');
-      return {speakerCharacterId:l.speakerCharacterId||null,text:text(l.text)};
+      const line={speakerCharacterId:l.speakerCharacterId||null,text:text(l.text)};
+      if(l.stageDirection&&charIds.has(l.stageDirection.characterId)){
+        const d=l.stageDirection;line.stageDirection={characterId:d.characterId};
+        if(d.expression)line.stageDirection.expression=text(d.expression,100);
+        for(const [key,min,max] of [['xPct',0,100],['yPct',0,100],['sizePct',8,80],['layer',-10,10]])if(typeof d[key]==='number'&&Number.isFinite(d[key]))line.stageDirection[key]=number(d[key],0,min,max);
+      }
+      return line;
     }),isEnding:!!s.isEnding,backgroundFitMode:s.backgroundFitMode==='stretch'?'stretch':'cover',backgroundPosition:{xPct:number(s.backgroundPosition?.xPct,50,0,100),yPct:number(s.backgroundPosition?.yPct,50,0,100)},sectionTitle:text(s.sectionTitle,200),colorTag:/^#[a-f0-9]{6}$/i.test(s.colorTag)?s.colorTag:undefined};
     if(s.nextSlideId){if(!slideIds.has(s.nextSlideId))throw new Error('Ein Szenenziel fehlt.');result.nextSlideId=s.nextSlideId;}
     if(Array.isArray(s.choices)&&s.choices.length){if(s.choices.length>20)throw new Error('Zu viele Antworten in einer Szene.');result.choices=s.choices.map(c=>{if(!c||!slideIds.has(c.targetSlideId))throw new Error('Ein Antwortziel fehlt.');return {text:text(c.text,2000),targetSlideId:c.targetSlideId};});}
