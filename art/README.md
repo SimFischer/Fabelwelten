@@ -19,3 +19,7 @@ Die älteren vollständigen Szenenbilder dienen ausschließlich als Titelbilder,
 - **sprites-oldbear.webp:** eigenständig gezeichneter älterer Bär mit grauer Schnauze, in vier Haltungen; zwei Spalten, zwei Reihen. Er unterscheidet sich vom Tanzbären.
 
 Alle Figurenserien haben echte Transparenz. Die Zellen werden im Browser als einzelne Bilddaten ausgeschnitten; kleine abgetrennte Randreste benachbarter Zellen werden entfernt.
+
+## Überarbeitung für die große Wiedergabe
+
+Neue leere 16:9-Schauplätze `road-v2.jpg` und `olympus-v2.jpg` ersetzen in „Die Esel“ die quadratischen Atlas-Hintergründe. `sprites-zeus-v2.webp` und `sprites-driver-v2.webp` enthalten je vier Posen im 2×2-Raster mit Blick nach links. Diese ersetzen die Zeus- und Treiberbilder in der Figurenbibliothek. Alle ausgeschnittenen Figuren werden mit transparentem Abstand zu den Rändern in einen einheitlichen Rahmen gesetzt. Details und Prompts: [production-v7.md](production-v7.md).

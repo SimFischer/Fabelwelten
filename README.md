@@ -64,9 +64,9 @@ Die Tests prüfen Import und Roundtrip, eingebettete Bilder, ungültige Verweise
 
 ## Inhalte und Herkunft
 
-Literarische Texte aus den bereitgestellten Unterrichtsfassungen der gemeinfreien Originalwerke. „Der Tanzbär“ folgt der von der Lehrkraft nachgereichten Fassung von **Lessing (1753)**. Bühnenfassungen und erfundene Gegenmodelle sind gekennzeichnet. Die Aufgaben sind für diese Website neu formuliert; sie orientieren sich an der Unterrichtsplanung und Lessings Fabeltheorie. Die Textlupe übernimmt die inhaltlichen Kriterien der Fabel-Slam-Aufgabe, keine automatische Benotung.
+Literarische Texte aus den bereitgestellten Unterrichtsfassungen der gemeinfreien Originalwerke. „Der Tanzbär“ folgt der von der Lehrkraft nachgereichten Fassung von **Lessing (1753)**. Die Originaltexte stehen zum Nachlesen bereit; erfundene Gegenmodelle sind im Moralabor gekennzeichnet. Die Aufgaben sind für diese Website neu formuliert; sie orientieren sich an der Unterrichtsplanung und Lessings Fabeltheorie. Die Textlupe übernimmt die inhaltlichen Kriterien der Fabel-Slam-Aufgabe, keine automatische Benotung.
 
-Die Farben und Cambria-Typografie orientieren sich an der Fabel-Slam-Präsentation der Lehrkraft. Originale Vektorgrafiken werden in `assets.mjs` erzeugt. Projektstruktur und Abspielverhalten sind an den vorhandenen Editor angepasst, dessen Originaldateien unverändert bleiben. Keine fremden Unterrichtskommentare, Präsentationen oder personenbezogenen Angaben sind Teil der Website.
+Die Farbpalette orientiert sich an der Fabel-Slam-Präsentation. Palatino für Lesetexte und Überschriften sowie Segoe UI für Dialoge und Bedienelemente werden lokal vom Gerät verwendet. Originale Vektorgrafiken werden in `assets.mjs` erzeugt. Projektstruktur und Abspielverhalten sind an den vorhandenen Editor angepasst, dessen Originaldateien unverändert bleiben. Keine fremden Unterrichtskommentare, Präsentationen oder personenbezogenen Angaben sind Teil der Website.
 
 GitHub Pages kann technische Zugriffsdaten verarbeiten. Fabelwelten selbst nutzt kein Tracking und übermittelt keine Eingaben. 
 
@@ -91,3 +91,9 @@ Unter **Inszenieren** zeigt „Auf der Bühne anzeigen“ die Grundaufstellung o
 Die Beispielprojekte zeigen getrennte Bühnenbilder und Figuren: Die Esel mit Treiber und später Zeus, das Füllen zunächst ohne und dann mit Zaumzeug und im Gespräch mit einem anderen Pferd, Lessings Tanzbär mit eigenständig gestaltetem altem Bären. Der literarische Originaltext bleibt daneben vollständig erhalten. Neue Beispielkopien enthalten die Änderungen; bereits gespeicherte Arbeiten werden nicht überschrieben.
 
 Regie je Dialogzeile (`stageDirection`) und Ebenen (`layer`) sind Fabelwelten-Erweiterungen des Projektformats. Der ursprüngliche Projekt-VN-Editor kann die Grundaufstellung und Dialoge lesen, berücksichtigt diese Erweiterungen jedoch nicht vollständig. Für das vollständige Abspielverhalten Fabelwelten oder den eigenständigen HTML-Export verwenden.
+
+## Große Wiedergabe
+
+Beim Öffnen einer Fabel startet die Inszenierung in einer eigenen Ansicht über das gesamte Browserfenster. „Vollbild“ blendet auf unterstützten Geräten auch die Browserleisten aus. Mit den Pfeiltasten wird vor- und zurückgeblättert, F schaltet Vollbild um. Das Schließenkreuz führt zur Fabelseite; dort lässt sich der Originaltext aufklappen. Die gleiche Darstellung wird für Editorvorschauen und den spielbaren HTML-Export verwendet.
+
+Die Esel-Inszenierung nutzt eine breite trockene Landstraße und eine freie Marmorterrasse. Zeus und Treiber wurden mit vollständigen Köpfen und Füßen neu gestaltet und wenden sich nach links zu den Eseln. Figuren werden nach dem Ausschneiden mit Abstand zu allen Rändern und gemeinsamer Fußlinie in einheitliche Bildrahmen gesetzt. Der Player erhält das Seitenverhältnis der Bühne in allen Fenstergrößen.

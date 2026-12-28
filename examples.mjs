@@ -6,18 +6,18 @@ export function applyExample(p,f,library){
  const direction=(c,expression,xPct,sizePct)=>({characterId:c.id,expression,...(xPct!=null?{xPct}:{}),...(sizePct!=null?{sizePct}: {})});
  if(f.id==='esel'){
   const donkey=get('esel'),second={...donkey,id:'esel-gruppe',name:'Zweiter Esel'},zeus=get('zeus');p.characters.push(second);
-  p.slides[0].backgroundId='landstrasse';p.slides[0].charactersOnStage=[actor(donkey.id,25,33,'hurt',1),actor(second.id,48,30,'hurt'),actor('treiber-0',77,29,'angry',2)];
-  p.slides[0].dialogueLines=[line(null,f.text[0])];
-  p.slides.slice(1).forEach(s=>{s.backgroundId='olymp';s.charactersOnStage=[actor(donkey.id,25,33,'sad',1),actor(second.id,45,29,'sad'),actor(zeus.id,76,31,'neutral',2)];});
+  p.slides[0].backgroundId='landstrasse';p.slides[0].charactersOnStage=[actor(donkey.id,22,25,'hurt',1),actor(second.id,44,25,'hurt'),actor('treiber-0',64,34,'angry',2)];
+  p.slides[0].charactersOnStage.forEach(a=>a.position.yPct=88);p.slides[0].dialogueLines=[line(null,f.text[0])];
+  p.slides.slice(1).forEach(s=>{s.backgroundId='olymp';s.charactersOnStage=[actor(donkey.id,24,25,'sad',1),actor(second.id,44,25,'sad'),actor(zeus.id,76,29,'neutral',2)];});
   p.slides[1].dialogueLines=[
-   line(donkey.id,'Unser starker Rücken trägt ihre Lasten, unter welchen sie und jedes schwächere Tier erliegen müssten.',direction(donkey,'sad',25,34)),
-   line(donkey.id,'Und doch wollen sie uns, durch unbarmherzige Schläge, zu einer Geschwindigkeit nötigen, die uns durch die Last unmöglich gemacht würde, wenn sie uns auch die Natur nicht versagt hätte.',direction(donkey,'hurt',29,37)),
-   line(donkey.id,'Verbiete ihnen, Zeus, so unbillig zu sein, wenn sich die Menschen anders etwas Böses verbieten lassen.',direction(donkey,'angry',33,37)),
-   line(donkey.id,'Wir wollen ihnen dienen, weil es scheinet, dass du uns dazu erschaffen hast; allein geschlagen wollen wir ohne Ursache nicht sein.',direction(donkey,'sad',30,35))];
-  p.slides[2].dialogueLines=[line(zeus.id,'Mein Geschöpf, die Bitte ist nicht ungerecht;',direction(zeus,'neutral',74,35)),line(zeus.id,'aber ich sehe keine Möglichkeit, die Menschen zu überzeugen, dass eure natürliche Langsamkeit keine Faulheit sei.',direction(zeus,'sad')),line(zeus.id,'Und solange sie dieses glauben, werdet ihr geschlagen werden.',direction(zeus,'neutral'))];
-  p.slides[3].dialogueLines=[line(zeus.id,'Doch ich sinne, euer Schicksal zu erleichtern.',direction(zeus,'neutral',73,35)),line(zeus.id,'Die Unempfindlichkeit soll von nun an euer Teil sein; eure Haut soll sich gegen die Schläge verhärten und den Arm des Treibers ermüden.',direction(zeus,'happy',73,36))];
+   line(donkey.id,'Unser starker Rücken trägt ihre Lasten, unter welchen sie und jedes schwächere Tier erliegen müssten.',direction(donkey,'sad',24,26)),
+   line(donkey.id,'Und doch wollen sie uns, durch unbarmherzige Schläge, zu einer Geschwindigkeit nötigen, die uns durch die Last unmöglich gemacht würde, wenn sie uns auch die Natur nicht versagt hätte.',direction(donkey,'hurt',27,27)),
+   line(donkey.id,'Verbiete ihnen, Zeus, so unbillig zu sein, wenn sich die Menschen anders etwas Böses verbieten lassen.',direction(donkey,'angry',29,27)),
+   line(donkey.id,'Wir wollen ihnen dienen, weil es scheinet, dass du uns dazu erschaffen hast; allein geschlagen wollen wir ohne Ursache nicht sein.',direction(donkey,'sad',27,26))];
+  p.slides[2].dialogueLines=[line(zeus.id,'Mein Geschöpf, die Bitte ist nicht ungerecht;',direction(zeus,'neutral',74,30)),line(zeus.id,'aber ich sehe keine Möglichkeit, die Menschen zu überzeugen, dass eure natürliche Langsamkeit keine Faulheit sei.',direction(zeus,'sad')),line(zeus.id,'Und solange sie dieses glauben, werdet ihr geschlagen werden.',direction(zeus,'neutral'))];
+  p.slides[3].dialogueLines=[line(zeus.id,'Doch ich sinne, euer Schicksal zu erleichtern.',direction(zeus,'neutral',74,30)),line(zeus.id,'Die Unempfindlichkeit soll von nun an euer Teil sein; eure Haut soll sich gegen die Schläge verhärten und den Arm des Treibers ermüden.',direction(zeus,'happy',74,30))];
   p.slides[4].charactersOnStage.forEach(a=>{if(a.characterId!==zeus.id)a.expression='happy';});
-  p.slides[4].dialogueLines=[line(donkey.id,'Zeus, du bist allezeit weise und gnädig!',direction(donkey,'happy',30,36)),line(null,'Sie gingen erfreut von seinem Throne als dem Throne der allgemeinen Liebe.',direction(donkey,'happy',14,29))];
+  p.slides[4].dialogueLines=[line(donkey.id,'Zeus, du bist allezeit weise und gnädig!',direction(donkey,'happy',27,27)),line(null,'Sie gingen erfreut von seinem Throne als dem Throne der allgemeinen Liebe.',direction(donkey,'happy',16,25))];
  }
  if(f.id==='fuellen'){
   const foal=get('pferd');foal.name='Das Füllen';
