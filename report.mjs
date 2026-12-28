@@ -1,7 +1,7 @@
-import {criteria} from './data.mjs?v=10';
-import {escapeHtml as e,validateProject} from './model.mjs?v=10';
-import {actorsAtLine} from './staging.mjs?v=10';
-import {expressions} from './assets.mjs?v=10';
+import {criteria} from './data.mjs?v=11';
+import {escapeHtml as e,validateProject} from './model.mjs?v=11';
+import {actorsAtLine} from './staging.mjs?v=11';
+import {expressions} from './assets.mjs?v=11';
 const answer=v=>e(v?.trim()||'Nicht ausgefüllt.');
 export function reportHtml(raw){
  const p=validateProject(raw),f=p.fabelwelten,used=new Set(p.slides.flatMap(s=>s.charactersOnStage.map(a=>a.characterId)).concat(p.slides.flatMap(s=>s.dialogueLines.map(l=>l.speakerCharacterId).filter(Boolean))));

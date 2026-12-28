@@ -1,7 +1,7 @@
-import {applyExample} from './examples.mjs?v=10';
-import {fromFable} from './model.mjs?v=10';
-import {dataSvg} from './assets.mjs?v=10';
-import {art} from './art/manifest.mjs?v=10';
+import {applyExample} from './examples.mjs?v=11';
+import {fromFable} from './model.mjs?v=11';
+import {dataSvg} from './assets.mjs?v=11';
+import {art} from './art/manifest.mjs?v=11';
 const cache=new Map();
 async function imageData(id){
   if(!cache.has(id))cache.set(id,fetch(new URL(art[id].file,import.meta.url)).then(r=>{if(!r.ok)throw new Error('Das Szenenbild konnte nicht geladen werden. Bitte erneut versuchen.');return r.blob();}).then(blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);})).catch(error=>{cache.delete(id);throw error;}));
@@ -52,6 +52,8 @@ async function spriteLibrary(){
     library.treiber=Object.fromEntries(['neutral','angry','sad','happy'].map((key,j)=>[key,driverV2[j]]));
     const bears=await Promise.all(['bear-neutral-v3','bear-sad-v3','bear-dance-v3','bear-proud-v3'].map(singleSprite));
     library.baer=Object.fromEntries(['neutral','sad','happy','angry'].map((key,i)=>[key,bears[i]]));library.mounted={neutral:await singleSprite('mounted-horse-v3')};
+    const [courtier,bow,prince]=await Promise.all(['courtier-upright-v11','courtier-bow-v11','prince-v11'].map(singleSprite));
+    library.hofmann={neutral:courtier,verbeugt:bow};library.fuerst={neutral:prince};
     return library;
   }).catch(error=>{libraryPromise=null;throw error;});
 }

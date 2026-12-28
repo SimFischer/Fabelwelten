@@ -9,7 +9,7 @@ export const animals = [
   {id:'eule',name:'Eule',note:'Urteilskraft oder Selbstgewissheit',color:'#887a51'},
   {id:'loewe',name:'Löwe',note:'Herrschaft und Selbstbewusstsein',color:'#a47d35'},
 ];
-export const expressions = {neutral:'Ruhig',happy:'Erfreut',sad:'Bedrückt',angry:'Verärgert',hurt:'Geschunden / erschöpft',tacked_neutral:'Mit Zaum · ruhig',tacked_sad:'Mit Zaum · erschöpft',tacked_happy:'Mit Zaum · stolz',tacked_angry:'Mit Zaum · verärgert'};
+export const expressions = {neutral:'Ruhig',verbeugt:'Verbeugt / schmeichelnd',happy:'Erfreut',sad:'Bedrückt',angry:'Verärgert',hurt:'Geschunden / erschöpft',tacked_neutral:'Mit Zaum · ruhig',tacked_sad:'Mit Zaum · erschöpft',tacked_happy:'Mit Zaum · stolz',tacked_angry:'Mit Zaum · verärgert'};
 export const dataSvg = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 export function animalSvg(kind,expression='neutral') {
   const c=animals.find(a=>a.id===kind)?.color || '#785643';

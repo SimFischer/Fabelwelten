@@ -42,7 +42,12 @@ export function applyExample(p,f,library){
   p.slides[1].dialogueLines=[line(null,v.slice(2,4).join('\n'),direction(bear,'happy',34,30,false))];
   p.slides[2].charactersOnStage[0].expression='happy';p.slides[2].dialogueLines=[line(bear.id,v[4],direction(bear,'happy',34,30,false)),line(bear.id,v[5]+'\n'+v[6].slice(0,turn).trim(),direction(bear,'angry',38,30,false))];
   p.slides[3].charactersOnStage[0].expression='neutral';p.slides[3].dialogueLines=[line(old.id,v[6].slice(turn),direction(old,'skeptisch',69,31,true)),line(old.id,v.slice(7,9).join('\n'),direction(old,'streng',67,31,true)),line(old.id,v[9],direction(old,'streng',65,31,true))];
-  p.slides[4].backgroundId='fuerstenhof';p.slides[4].charactersOnStage=[];p.slides[4].dialogueLines=[line(null,m.slice(0,3).join('\n')),line(null,m.slice(3,5).join('\n')),line(null,m.slice(5).join('\n'))];
+  const courtier={id:'hofmann-0',name:'Hofmann',color:'#853e40',sprites:{...library.hofmann},description:'Der im Schluss genannte Hofmann: vornehm auftretend und um die Gunst des Fürsten bemüht.',traits:'Schmeichlerisch und berechnend: Er steigt durch List und Kabalen auf.',humanMeaning:'Der Hofmann ist die ausdrücklich genannte menschliche Entsprechung zum Tanzbären.',choiceReason:'Seine Verbeugung macht die Abhängigkeit hinter dem scheinbar glänzenden Auftreten sichtbar.'};
+  const prince={id:'fuerst-0',name:'Fürst',color:'#394d68',sprites:{...library.fuerst},description:'Der Fürst, dessen Gunst der Hofmann sucht.',traits:'Mächtig: Seine Gunst ermöglicht den Aufstieg des Hofmanns.',humanMeaning:'Verkörpert die höfische Macht, von deren Anerkennung der Hofmann abhängig ist.',choiceReason:'Als Gegenüber macht er sichtbar, wem die Schmeichelei gilt.'};p.characters.push(courtier,prince);
+  const court=p.slides[4];court.backgroundId='fuerstenhof';court.charactersOnStage=[actor(courtier.id,32,31,'neutral',1),actor(prince.id,73,32,'neutral')];
+  court.settingReason='Der Wechsel vom Wald zum Fürstenhof zeigt den Übergang von der Tierhandlung zur ausdrücklich formulierten Kritik an der höfischen Menschenwelt.';
+  court.directionReason='Der Hofmann tritt zunächst selbstgefällig auf. Bei den Versen über Kabalen und Gunst nähert er sich dem Fürsten und verbeugt sich. Die Schlussfrage bleibt Erzählertext: Das glänzende Auftreten wird als Abhängigkeit erkennbar. Die Verbeugung ist eine bildliche Deutung, keine zusätzlich erzählte Handlung.';
+  court.dialogueLines=[line(null,m.slice(0,3).join('\n')),line(null,m.slice(3,5).join('\n'),direction(courtier,'verbeugt',43,29,false)),line(null,m.slice(5).join('\n'))];
  }
  return p;
 }
