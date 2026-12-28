@@ -1,5 +1,5 @@
-import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=9';
-import {criteria} from './data.mjs?v=9';
+import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=10';
+import {criteria} from './data.mjs?v=10';
 export const uid = () => globalThis.crypto?.randomUUID?.() || `fw-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export const clone = obj => JSON.parse(JSON.stringify(obj));
 export const escapeHtml = str => String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -57,7 +57,7 @@ export function validateProject(raw) {
     if(!c||typeof c!=='object')throw new Error('Eine Figur ist beschädigt.');
     const sprites=Object.create(null);
     for(const [key,value] of Object.entries(c.sprites||{})) {if(Object.keys(sprites).length>=20)throw new Error('Zu viele Ausdrücke für eine Figur.');if(!safeImage(value))throw new Error('Bilder müssen als sichere Bilddaten in der Projektdatei enthalten sein.');sprites[text(key,100)]=value;}
-    return {id:checkedId(c.id),name:text(c.name,100),color:/^#[a-f0-9]{6}$/i.test(c.color)?c.color:'#6e7f6a',description:text(c.description,3000),sprites};
+    return {id:checkedId(c.id),name:text(c.name,100),color:/^#[a-f0-9]{6}$/i.test(c.color)?c.color:'#6e7f6a',description:text(c.description,3000),traits:text(c.traits,6000),humanMeaning:text(c.humanMeaning,6000),choiceReason:text(c.choiceReason,6000),sprites};
   });
   ids.clear();
   const backgrounds=raw.backgrounds.map(b=>{if(!b||!safeImage(b.imageDataUrl))throw new Error('Ein Hintergrund enthält ungültige oder externe Bilddaten.');return {id:checkedId(b.id),name:text(b.name,100),imageDataUrl:b.imageDataUrl,description:text(b.description,3000)};});
@@ -80,13 +80,13 @@ export function validateProject(raw) {
         for(const [key,min,max] of [['xPct',0,100],['yPct',0,100],['sizePct',8,80],['layer',-10,10]])if(typeof d[key]==='number'&&Number.isFinite(d[key]))line.stageDirection[key]=number(d[key],0,min,max);
       }
       return line;
-    }),isEnding:!!s.isEnding,backgroundFitMode:s.backgroundFitMode==='stretch'?'stretch':'cover',backgroundPosition:{xPct:number(s.backgroundPosition?.xPct,50,0,100),yPct:number(s.backgroundPosition?.yPct,50,0,100)},sectionTitle:text(s.sectionTitle,200),colorTag:/^#[a-f0-9]{6}$/i.test(s.colorTag)?s.colorTag:undefined};
+    }),isEnding:!!s.isEnding,backgroundFitMode:s.backgroundFitMode==='stretch'?'stretch':'cover',backgroundPosition:{xPct:number(s.backgroundPosition?.xPct,50,0,100),yPct:number(s.backgroundPosition?.yPct,50,0,100)},sectionTitle:text(s.sectionTitle,200),settingReason:text(s.settingReason,6000),directionReason:text(s.directionReason,6000),colorTag:/^#[a-f0-9]{6}$/i.test(s.colorTag)?s.colorTag:undefined};
     if(s.nextSlideId){if(!slideIds.has(s.nextSlideId))throw new Error('Ein Szenenziel fehlt.');result.nextSlideId=s.nextSlideId;}
     if(Array.isArray(s.choices)&&s.choices.length){if(s.choices.length>20)throw new Error('Zu viele Antworten in einer Szene.');result.choices=s.choices.map(c=>{if(!c||!slideIds.has(c.targetSlideId))throw new Error('Ein Antwortziel fehlt.');return {text:text(c.text,2000),targetSlideId:c.targetSlideId};});}
     return result;
   });
   const f=raw.fabelwelten||{};
-  return {characters:chars,backgrounds,slides,dialogueFontSizePx:number(raw.dialogueFontSizePx,24,14,48),fabelwelten:{version:1,title:text(f.title,200)||'Importierte Fabel',sourceId:text(f.sourceId,100),topic:text(f.topic,3000),roles:text(f.roles,5000),moral:text(f.moral,3000),point:text(f.point,3000),text:text(f.text),reflection:text(f.reflection,10000),checks:Object.fromEntries(criteria.map(([key])=>[key,!!f.checks?.[key]]))}};
+  return {characters:chars,backgrounds,slides,dialogueFontSizePx:number(raw.dialogueFontSizePx,24,14,48),fabelwelten:{version:1,title:text(f.title,200)||'Importierte Fabel',creators:text(f.creators,200),sourceId:text(f.sourceId,100),topic:text(f.topic,3000),roles:text(f.roles,5000),moral:text(f.moral,3000),point:text(f.point,3000),text:text(f.text),reflection:text(f.reflection,10000),checks:Object.fromEntries(criteria.map(([key])=>[key,!!f.checks?.[key]]))}};
 }
 export function removeSlide(project,id) {
   if(project.slides.length<=1)throw new Error('Mindestens eine Szene bleibt erhalten.');

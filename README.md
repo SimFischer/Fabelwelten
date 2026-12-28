@@ -111,3 +111,7 @@ Die jungen Bären verwenden vier separate hochauflösende Einzeldateien anstelle
 ## Schauplatzwechsel als Beispiel
 
 Der Tanzbär beginnt auf dem Weg vom Stadttor in den Wald, tritt dann in der Waldlichtung auf und endet mit einem bildlichen Epilog am Fürstenhof. Die Bären treten in diesem Epilog nicht als wörtlich an den Hof versetzte Figuren auf. Das Füllen wechselt von der Weide auf den Stallhof, geht dort sichtbar auf und ab und kehrt danach zu einem anderen Pferd in den Stall zurück. Die Esel behalten den begründeten Wechsel von der Landstraße zur Thronterrasse. Alle Hintergründe bleiben unabhängig von den Figuren auswählbar.
+
+## PDF-Werkbericht
+
+Im Atelier öffnet PDF-Bericht eine eigene Druckansicht. Dort Als PDF speichern / Drucken wählen und im Browser Als PDF speichern einstellen. Enthalten sind Planung, Manuskript, verwendete Figuren mit Eigenschaften, menschlicher Bedeutung und Wahlbegründung, sämtliche Szenen mit Anfangs- und Schlussbild, Orts- und Regiebegründungen, Dialoge, Regie, Verzweigungen und Reflexion. Nicht ausgefüllte Begründungen werden ausdrücklich so ausgewiesen. Die Felder bleiben in Projektdateien erhalten; auch die Lehrkraft kann einen importierten Stand als Bericht ausgeben.

@@ -1,4 +1,4 @@
-import {escapeHtml as e} from './model.mjs?v=9';
+import {escapeHtml as e} from './model.mjs?v=10';
 export const emotionOptions=['ruhig','glücklich','traurig','wütend','erschöpft / geschunden','ängstlich','überrascht','nachdenklich'];
 export const styles={fabelwelten:'Detailreiche, handgemalte Gouache mit feinen Tuschekonturen. Literarische Illustration für eine Visual Novel, natürliche Anatomie und ausdrucksstarke Körperhaltung. Warme Erdtöne, Salbeigrün, Ocker und Rostrot. Passend zu einer illustrierten Fabelwelt.',comic:'Klare Comic-Illustration mit sauberen Konturen, gut lesbaren Silhouetten und zurückhaltenden Farben.',watercolor:'Feine Aquarellillustration mit weichen Farbverläufen und sorgfältig ausgearbeiteten Konturen.',paper:'Illustration im Papiercollage-Stil mit klaren Silhouetten und dezenten Texturen.',custom:''};
 export const promptState={mode:'figure',category:'Tier',subject:'',details:'',emotions:['glücklich','traurig','wütend'],customEmotions:'',style:'fabelwelten',customStyle:'',facing:'leicht nach links',location:'',time:'Tageslicht',atmosphere:'ruhig',backgroundDetails:'',variant:'all',manual:null};
