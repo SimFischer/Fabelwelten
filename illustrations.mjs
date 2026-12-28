@@ -1,7 +1,7 @@
-import {applyExample} from './examples.mjs?v=12';
-import {fromFable} from './model.mjs?v=12';
-import {dataSvg} from './assets.mjs?v=12';
-import {art} from './art/manifest.mjs?v=12';
+import {applyExample} from './examples.mjs?v=13';
+import {fromFable} from './model.mjs?v=13';
+import {dataSvg} from './assets.mjs?v=13';
+import {art} from './art/manifest.mjs?v=13';
 const cache=new Map();
 async function imageData(id){
   if(!cache.has(id))cache.set(id,fetch(new URL(art[id].file,import.meta.url)).then(r=>{if(!r.ok)throw new Error('Das Szenenbild konnte nicht geladen werden. Bitte erneut versuchen.');return r.blob();}).then(blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);})).catch(error=>{cache.delete(id);throw error;}));

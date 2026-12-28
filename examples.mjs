@@ -1,4 +1,4 @@
-import {explainExample} from './example-notes.mjs?v=12';
+import {explainExample} from './example-notes.mjs?v=13';
 // Every displayed word comes from the supplied classroom text, in its original order.
 export function applyExample(p,f,library){
  const actor=(id,x,size,expression='neutral',layer=0,flipX=false)=>({characterId:id,expression,position:{xPct:x,yPct:89},sizePct:size,layer,flipX});

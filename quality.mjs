@@ -1,6 +1,6 @@
-import {clone,validateProject} from './model.mjs?v=12';
-import {directionsForLine} from './staging.mjs?v=12';
-import {missingSprite} from './characters.mjs?v=12';
+import {clone,validateProject} from './model.mjs?v=13';
+import {directionsForLine} from './staging.mjs?v=13';
+import {missingSprite} from './characters.mjs?v=13';
 export const MAX_PROJECT_BYTES=35*1024*1024;
 export const projectBytes=p=>new TextEncoder().encode(JSON.stringify(p)).length;
 export const sizeLabel=n=>(n/1024/1024).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' MB';
