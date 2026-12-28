@@ -21,6 +21,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html styles.css player.css favicon.svg *.mjs _site/
+          cp -r art _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

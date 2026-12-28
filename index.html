@@ -7,8 +7,8 @@
   <meta name="description" content="Fabeln erleben, Moral hinterfragen und eigene Geschichten gestalten. Fabelbühne, Moralabor und Slam-Atelier für den Deutschunterricht.">
   <title>Fabelwelten · Tiere spielen Menschen</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script type="module" src="./app.mjs?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Inhalt</a>
@@ -17,10 +17,9 @@
     <nav aria-label="Hauptnavigation">
       <a href="#buehne">Fabelbühne</a><a href="#labor">Moralabor</a><a href="#atelier">Slam-Atelier</a><a href="#sammlung">Meine Werke <span class="nav-dot" aria-hidden="true"></span></a>
     </nav>
-    <button class="icon-button help-button" data-action="help" aria-label="Hilfe und Unterrichtshinweise">?</button>
   </header>
   <main id="main" tabindex="-1"><p class="loading">Die Bühne wird vorbereitet …</p></main>
-  <footer class="site-footer"><span>Fabelwelten <span class="footer-dot">/</span> Deutsch · E-Jahrgang</span><a href="#hilfe">Unterricht & Hilfe</a><a href="#quellen">Quellen & Datenschutz</a><span>Deine Ideen bleiben auf diesem Gerät.</span></footer>
+  <footer class="site-footer"><span>Fabelwelten <span class="footer-dot">/</span> Deutsch · E-Jahrgang</span></footer>
   <dialog id="player-dialog" aria-labelledby="player-heading"><div class="dialog-bar"><h2 id="player-heading">Fabelbühne</h2><button class="icon-button" data-action="close-player" aria-label="Vorschau schließen">×</button></div><div id="player-root"></div></dialog>
   <dialog id="confirm-dialog" aria-labelledby="confirm-heading"><div class="confirm-content"><p class="eyebrow">Meine Werke</p><h2 id="confirm-heading">Werk entfernen?</h2><p id="confirm-copy"></p><div class="actions"><button data-action="confirm-cancel" class="button secondary">Abbrechen</button><button data-action="confirm-yes" class="button">Entfernen</button></div></div></dialog>
   <input id="import-file" type="file" accept=".json,application/json" hidden>
