@@ -1,4 +1,4 @@
-import {clone} from './model.mjs?v=13';
+import {clone} from './model.mjs?v=14';
 export function directionsForLine(line){return [...(line?.stageDirection?[line.stageDirection]:[]),...(line?.stageDirections||[])];}
 export function actorsAtLine(slide,line=-1){const actors=slide.charactersOnStage.map(a=>({...a,position:{...a.position}}));for(let i=0;i<=line;i++)for(const d of directionsForLine(slide.dialogueLines[i])){const actor=actors.find(a=>a.characterId===d.characterId);if(!actor)continue;if(d.expression)actor.expression=d.expression;for(const k of ['sizePct','layer','flipX','visible','durationMs'])if(d[k]!=null)actor[k]=d[k];for(const k of ['xPct','yPct'])if(d[k]!=null)actor.position[k]=d[k];}return actors;}
 export function scenePreviewProject(project,index,line=0){const p=clone(project),s=p.slides[index];if(!s)throw new Error('Szene nicht gefunden.');p.slides=[s];s.isEnding=true;delete s.nextSlideId;delete s.choices;return {project:p,startLine:Math.max(0,Math.min(line,Math.max(0,s.dialogueLines.length-1)))};}
