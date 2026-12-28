@@ -23,3 +23,7 @@ Alle Figurenserien haben echte Transparenz. Die Zellen werden im Browser als ein
 ## Überarbeitung für die große Wiedergabe
 
 Neue leere 16:9-Schauplätze `road-v2.jpg` und `olympus-v2.jpg` ersetzen in „Die Esel“ die quadratischen Atlas-Hintergründe. `sprites-zeus-v2.webp` und `sprites-driver-v2.webp` enthalten je vier Posen im 2×2-Raster mit Blick nach links. Diese ersetzen die Zeus- und Treiberbilder in der Figurenbibliothek. Alle ausgeschnittenen Figuren werden mit transparentem Abstand zu den Rändern in einen einheitlichen Rahmen gesetzt. Details und Prompts: [production-v7.md](production-v7.md).
+
+## Einzelbilder und freie Standflächen
+
+Die vier `bear-*-v3.webp` enthalten den jungen Tanzbären jeweils vollständig in einem eigenen 1024×1536-Pixel-Bild, ohne Rasterausschnitt. Der Browser bettet sie mit transparentem Sicherheitsrand in einen 1000×1200-Pixel-Rahmen ein. `mounted-horse-v3.webp` zeigt ein Pferd mit tatsächlich im Sattel sitzendem Reiter. `forest-v3.jpg` und `pasture-v3.jpg` enthalten keine störenden Objekte im Standbereich der Figuren. Die Blickrichtung kann im Editor über Spiegeln geändert werden. [Dateien und Prompts](production-v8.md).

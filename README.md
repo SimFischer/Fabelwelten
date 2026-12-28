@@ -6,9 +6,9 @@ Eine eigenständige Website für die Fabeleinheit im Deutschunterricht des E-Jah
 
 ## Die drei Bereiche
 
-- **Fabelbühne:** kurze, teilweise bearbeitete Inszenierungen von Lessings „Die Esel“ sowie Gellerts „Das Füllen“ sowie Lessings „Der Tanzbär“ (1753), mit Denkpausen und vollständigem Originaltext.
+- **Fabelbühne:** vollständige Inszenierungen von Lessings „Die Esel“ sowie Gellerts „Das Füllen“ sowie Lessings „Der Tanzbär“ (1753), mit Denkpausen und vollständigem Originaltext.
 - **Moralabor:** eigene Lehre formulieren, Textbelege auswählen und erläutern, ausdrücklich erfundene Gegenmodelle vergleichen, Bildebene und Sachebene verbinden. Keine automatische Bewertung freier Antworten.
-- **Slam-Atelier:** planen, schreiben, mit der Textlupe überarbeiten und in einer Visual Novel inszenieren. Figuren, Mimik, Position, Größe, Hintergründe, eigene Bilder, Dialoge und optionale Verzweigungen sind bearbeitbar.
+- **Slam-Atelier:** planen, schreiben, mit der Textlupe überarbeiten und in einer Visual Novel inszenieren. Figuren, Mimik, Blickrichtung durch Spiegeln, Position, Größe, Hintergründe, eigene Bilder, Dialoge und optionale Verzweigungen sind bearbeitbar.
 
 „Meine Werke“ enthält die lokalen Projekte. Die Lehrkraft kann eingesammelte Projektdateien importieren und nacheinander vorführen.
 
@@ -97,3 +97,13 @@ Regie je Dialogzeile (`stageDirection`) und Ebenen (`layer`) sind Fabelwelten-Er
 Beim Öffnen einer Fabel startet die Inszenierung in einer eigenen Ansicht über das gesamte Browserfenster. „Vollbild“ blendet auf unterstützten Geräten auch die Browserleisten aus. Mit den Pfeiltasten wird vor- und zurückgeblättert, F schaltet Vollbild um. Das Schließenkreuz führt zur Fabelseite; dort lässt sich der Originaltext aufklappen. Die gleiche Darstellung wird für Editorvorschauen und den spielbaren HTML-Export verwendet.
 
 Die Esel-Inszenierung nutzt eine breite trockene Landstraße und eine freie Marmorterrasse. Zeus und Treiber wurden mit vollständigen Köpfen und Füßen neu gestaltet und wenden sich nach links zu den Eseln. Figuren werden nach dem Ausschneiden mit Abstand zu allen Rändern und gemeinsamer Fußlinie in einheitliche Bildrahmen gesetzt. Der Player erhält das Seitenverhältnis der Bühne in allen Fenstergrößen.
+
+## Überarbeitung der Beispiele und der Regie
+
+Alle angezeigten Textzeilen der drei Beispielinszenierungen ergeben in ihrer Reihenfolge den vollständigen Unterrichtstext. „Die Esel“ und „Das Füllen“ wurden nochmals mit den bereitgestellten DOCX-Unterrichtsmaterialien abgeglichen. Der Tanzbär verwendet weiterhin ausdrücklich die von der Lehrkraft nachgereichte Lessing-Fassung (1753), nicht die zusätzlich im Materialordner vorhandene Gellert-Fabel. Die Herkunft und Originale bleiben im Quellbestand dokumentiert.
+
+In der Grundaufstellung und in jeder Regieanweisung kann `flipX` die Figur horizontal spiegeln. Ein explizites `false` in der Regie setzt eine vorherige Spiegelung zurück. Das Feld bleibt beim Speichern, Importieren, Duplizieren und im eigenständigen HTML-Export erhalten. Auch beim Zurückgehen im Player wird die Blickrichtung passend zum damaligen Zustand wiederhergestellt. Wie andere Regie-Erweiterungen wird dieses Feld vom ursprünglichen Projekt-VN-Editor möglicherweise nicht berücksichtigt.
+
+Die Regie wird über beschriftete Schieberegler eingestellt. Position, Größe und Ebene können pro Zeile geändert oder auf den vorherigen Zustand zurückgesetzt werden. Die Vorschau bleibt beim Bearbeiten auf ausreichend hohen Bildschirmen sichtbar; beim Abspielen erfolgt eine Positionsänderung als Bewegung zur nächsten Dialogzeile. Prozentzahlen sind keine sichtbaren Bedienelemente mehr.
+
+Die jungen Bären verwenden vier separate hochauflösende Einzeldateien anstelle der alten Rasterausschnitte. Weide und Waldlichtung haben freie Standflächen, der berittene Gaul zeigt tatsächlich einen Reiter im Sattel. Alle Beispiel-Szenen wurden einschließlich ihrer Ausdruckswechsel geprüft. Figuren, Schauplatz und Text bleiben unabhängig bearbeitbar. Gespeicherte ältere Arbeiten werden nicht automatisch durch neue Beispiele ersetzt; frische Vorlagen werden über die Fabelbühne geöffnet.

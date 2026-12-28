@@ -33,3 +33,11 @@ test('example stagings preserve the texts and correctly distinguish the foal, ho
  if(f.id==='tanzbaer'){assert.equal(p.characters.find(c=>c.id==='baer-101').sprites.neutral,'old');assert.equal(p.slides[4].dialogueLines.map(l=>l.text).join('\n'),f.text[1]);}
  }
 });
+test('mirroring persists through import, cumulative direction, backtracking and scene export',()=>{
+ const p=emptyProject(),id=p.characters[0].id,s=p.slides[0];s.charactersOnStage=[{characterId:id,expression:'neutral',position:{xPct:25,yPct:89},sizePct:28,flipX:true}];s.dialogueLines=[{speakerCharacterId:id,text:'A'},{speakerCharacterId:id,text:'B',stageDirection:{characterId:id,flipX:false,xPct:60}},{speakerCharacterId:id,text:'C',stageDirection:{characterId:id,flipX:true}}];const q=validateProject(JSON.parse(JSON.stringify(p))),scene=q.slides[0];
+ assert.equal(scene.charactersOnStage[0].flipX,true);assert.equal(scene.dialogueLines[1].stageDirection.flipX,false);assert.equal(actorsAtLine(scene,0)[0].flipX,true);assert.equal(actorsAtLine(scene,1)[0].flipX,false);assert.equal(actorsAtLine(scene,2)[0].flipX,true);assert.equal(actorsAtLine(scene,0)[0].position.xPct,25);assert.equal(actorsAtLine(scene,2)[0].position.xPct,60);assert.equal(scenePreviewProject(q,0,1).project.slides[0].dialogueLines[1].stageDirection.flipX,false);
+});
+test('the three complete stagings display every original word in its original order',()=>{
+ const library={pferd:{neutral:'bare',tacked_neutral:'tack'},oldbear:{neutral:'old'}},norm=t=>t.replace(/\s+/g,' ').trim();
+ for(const f of fables){const p=fromFable(f);p.characters.push({id:'treiber-0',sprites:{neutral:'driver'}});applyExample(p,f,library);assert.equal(norm(p.slides.flatMap(s=>s.dialogueLines.map(l=>l.text)).join(' ')),norm(f.text.join(' ')),f.id);}
+});

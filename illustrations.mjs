@@ -1,7 +1,7 @@
-import {applyExample} from './examples.mjs?v=7';
-import {fromFable} from './model.mjs?v=7';
-import {dataSvg} from './assets.mjs?v=7';
-import {art} from './art/manifest.mjs?v=7';
+import {applyExample} from './examples.mjs?v=8';
+import {fromFable} from './model.mjs?v=8';
+import {dataSvg} from './assets.mjs?v=8';
+import {art} from './art/manifest.mjs?v=8';
 const cache=new Map();
 async function imageData(id){
   if(!cache.has(id))cache.set(id,fetch(new URL(art[id].file,import.meta.url)).then(r=>{if(!r.ok)throw new Error('Das Szenenbild konnte nicht geladen werden. Bitte erneut versuchen.');return r.blob();}).then(blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);})).catch(error=>{cache.delete(id);throw error;}));
@@ -14,10 +14,10 @@ function crop(uri,id,index){
 export function coverArt(id,index=0){const a=art[id];return `<span class="atlas-frame" style="--atlas-x:${-(index%a.cols)*100}%;--atlas-y:${-Math.floor(index/a.cols)*100}%;--cell-ratio:${(a.width/a.cols)/(a.height/a.rows)}"><span class="atlas-cell"><img alt="" src="./${a.file}" loading="lazy"></span></span>`;}
 export function heroArt(){return coverArt('tanzbaer',1);}
 export async function illustratedDefaults(p){
-  const [sprites,backgrounds,olympus]=await Promise.all([spriteLibrary(),imageData('backgrounds'),imageData('olympus-v2')]);
+  const [sprites,backgrounds,olympus,pasture,forest]=await Promise.all([spriteLibrary(),imageData('backgrounds'),imageData('olympus-v2'),imageData('pasture-v3'),imageData('forest-v3')]);
   p.characters.forEach(c=>{c.sprites={...sprites[c.id.split('-')[0]]};});
   p.characters.push({id:'treiber-0',name:'Treiber',color:'#785643',sprites:{...sprites.treiber},description:'Menschlicher Treiber der Lasttiere'});
-  p.backgrounds.forEach((b,i)=>{b.imageDataUrl=b.id==='olymp'?olympus:crop(backgrounds,'backgrounds',i%6);});
+  p.backgrounds.forEach((b,i)=>{b.imageDataUrl=b.id==='olymp'?olympus:b.id==='wiese'?pasture:b.id==='wald'?forest:crop(backgrounds,'backgrounds',i%6);});
   return p;
 }
 export async function illustratedProject(fable){
@@ -38,7 +38,7 @@ async function spriteLibrary(){
       result.push(frameSprite(canvas).toDataURL('image/webp',.92));
     }
     return result;
-  })).then(([main,support,driver,horse,oldbear,zeusV2,driverV2])=>{
+  })).then(async ([main,support,driver,horse,oldbear,zeusV2,driverV2])=>{
     const library={};
     ['esel','zeus','pferd','baer','fuchs','wolf','eule','loewe','treiber'].forEach((name,i)=>{
       const set=i<4?main:i<8?support:driver,row=i<8?i%4:0;
@@ -49,6 +49,8 @@ async function spriteLibrary(){
     library.oldbear=Object.fromEntries(['neutral','skeptisch','zustimmend','streng'].map((key,j)=>[key,oldbear[j]]));
     library.zeus=Object.fromEntries(['neutral','sad','happy','angry'].map((key,j)=>[key,zeusV2[j]]));
     library.treiber=Object.fromEntries(['neutral','angry','sad','happy'].map((key,j)=>[key,driverV2[j]]));
+    const bears=await Promise.all(['bear-neutral-v3','bear-sad-v3','bear-dance-v3','bear-proud-v3'].map(singleSprite));
+    library.baer=Object.fromEntries(['neutral','sad','happy','angry'].map((key,i)=>[key,bears[i]]));library.mounted={neutral:await singleSprite('mounted-horse-v3')};
     return library;
   }).catch(error=>{libraryPromise=null;throw error;});
 }
@@ -69,4 +71,5 @@ function clearEdgeFragments(canvas){
 }
 
 // Keep the full cutout inside a stable frame, with transparent headroom and a common foot baseline.
-function frameSprite(source){const ctx=source.getContext('2d'),im=ctx.getImageData(0,0,source.width,source.height);let left=source.width,top=source.height,right=-1,bottom=-1;for(let y=0;y<source.height;y++)for(let x=0;x<source.width;x++)if(im.data[(y*source.width+x)*4+3]>16){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}const out=document.createElement('canvas');out.width=600;out.height=720;if(right<0)return out;const w=right-left+1,h=bottom-top+1,scale=Math.min(552/w,672/h);out.getContext('2d').drawImage(source,left,top,w,h,(600-w*scale)/2,696-h*scale,w*scale,h*scale);return out;}
+function frameSprite(source,large=false){const ctx=source.getContext('2d'),im=ctx.getImageData(0,0,source.width,source.height);let left=source.width,top=source.height,right=-1,bottom=-1;for(let y=0;y<source.height;y++)for(let x=0;x<source.width;x++)if(im.data[(y*source.width+x)*4+3]>16){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}const out=document.createElement('canvas');out.width=large?1000:600;out.height=large?1200:720;if(right<0)return out;const w=right-left+1,h=bottom-top+1,scale=Math.min(out.width*.92/w,out.height*.9333/h);out.getContext('2d').drawImage(source,left,top,w,h,(out.width-w*scale)/2,out.height*.9667-h*scale,w*scale,h*scale);return out;}
+async function singleSprite(id){const image=new Image();image.src=await imageData(id);await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);return frameSprite(canvas,true).toDataURL('image/webp',.98);}
