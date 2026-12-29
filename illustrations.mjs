@@ -1,8 +1,8 @@
-import {applyExample} from './examples.mjs?v=15';
-import {fromFable} from './model.mjs?v=15';
-import {dataSvg} from './assets.mjs?v=15';
-import {art as legacyArt} from './art/manifest.mjs?v=15';
-import {builtinImages,builtinSprites,builtinBackgrounds} from './builtin-art.mjs?v=15';
+import {applyExample} from './examples.mjs?v=16';
+import {fromFable} from './model.mjs?v=16';
+import {dataSvg} from './assets.mjs?v=16';
+import {art as legacyArt} from './art/manifest.mjs?v=16';
+import {builtinImages,builtinSprites,builtinBackgrounds} from './builtin-art.mjs?v=16';
 const art={...legacyArt,...builtinImages};
 const cache=new Map();
 async function imageData(id){

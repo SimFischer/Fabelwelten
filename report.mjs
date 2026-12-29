@@ -1,9 +1,9 @@
-import {rubric} from './authoring.mjs?v=15';
-import {stageText,textsMatch} from './quality.mjs?v=15';
-import {criteria} from './data.mjs?v=15';
-import {escapeHtml as e,validateProject} from './model.mjs?v=15';
-import {actorsAtLine,directionsForLine} from './staging.mjs?v=15';
-import {expressions} from './assets.mjs?v=15';
+import {rubric} from './authoring.mjs?v=16';
+import {stageText,textsMatch} from './quality.mjs?v=16';
+import {criteria} from './data.mjs?v=16';
+import {escapeHtml as e,validateProject} from './model.mjs?v=16';
+import {actorsAtLine,directionsForLine} from './staging.mjs?v=16';
+import {expressions} from './assets.mjs?v=16';
 const answer=v=>e(v?.trim()||'Nicht ausgefüllt.');
 export function reportHtml(raw,options={}){
  const p=validateProject(raw),f=p.fabelwelten,used=new Set(p.slides.flatMap(s=>s.charactersOnStage.map(a=>a.characterId)).concat(p.slides.flatMap(s=>s.dialogueLines.map(l=>l.speakerCharacterId).filter(Boolean))));

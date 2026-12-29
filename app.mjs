@@ -1,24 +1,26 @@
-import {tutorialPanel,tutorialSteps,tutorialReady,startTutorial,addTutorialConflict} from './tutorial.mjs?v=15';
-import {captureWorkspace,restoreWorkspace} from './workspace.mjs?v=15';
-import {exportStoryboard} from './storyboard.mjs?v=15';
-import {writingHelp,partnerReview,backgroundManager,checkView,assessmentView,clippedActors} from './authoring.mjs?v=15';
-import {inspectProject,projectDownload,projectBytes,sizeLabel,stageText,pruneUnused,compressProject,MAX_PROJECT_BYTES} from './quality.mjs?v=15';
-import {reportHtml,assessmentReportHtml} from './report.mjs?v=15';
-import {addCharacter,duplicateCharacter,removeCharacter,addExpression,renameExpression,removeExpression,renderCharacterManager} from './characters.mjs?v=15';
-import {actorsAtLine,scenePreviewProject,directionsForLine} from './staging.mjs?v=15';
-import {promptState, renderPromptBuilder, makePrompt, selectedEmotions} from './prompts.mjs?v=15';
-import {illustratedProject, illustratedDefaults, coverArt, heroArt} from './illustrations.mjs?v=15';
-import {animals,expressions,animalSvg,backgroundSvg,dataSvg,heroSvg} from './assets.mjs?v=15';
-import {fables,getFable,criteria} from './data.mjs?v=15';
-import {uid,clone,escapeHtml as e,emptyProject,fromFable,newSlide,makeCharacter,validateProject,removeSlide,filename} from './model.mjs?v=15';
-import {listWorks,putWork,getWork,deleteWork,readNotes,saveNotes} from './storage.mjs?v=15';
-import {mountPlayer,exportHtml} from './player.mjs?v=15';
+import {mountTutorialGuide} from './tutorial-guide.mjs?v=16';
+import {tutorialPanel,tutorialSteps,tutorialReady,startTutorial,addTutorialConflict} from './tutorial.mjs?v=16';
+import {captureWorkspace,restoreWorkspace} from './workspace.mjs?v=16';
+import {exportStoryboard} from './storyboard.mjs?v=16';
+import {writingHelp,partnerReview,backgroundManager,checkView,assessmentView,clippedActors} from './authoring.mjs?v=16';
+import {inspectProject,projectDownload,projectBytes,sizeLabel,stageText,pruneUnused,compressProject,MAX_PROJECT_BYTES} from './quality.mjs?v=16';
+import {reportHtml,assessmentReportHtml} from './report.mjs?v=16';
+import {addCharacter,duplicateCharacter,removeCharacter,addExpression,renameExpression,removeExpression,renderCharacterManager} from './characters.mjs?v=16';
+import {actorsAtLine,scenePreviewProject,directionsForLine} from './staging.mjs?v=16';
+import {promptState, renderPromptBuilder, makePrompt, selectedEmotions} from './prompts.mjs?v=16';
+import {illustratedProject, illustratedDefaults, coverArt, heroArt} from './illustrations.mjs?v=16';
+import {animals,expressions,animalSvg,backgroundSvg,dataSvg,heroSvg} from './assets.mjs?v=16';
+import {fables,getFable,criteria} from './data.mjs?v=16';
+import {uid,clone,escapeHtml as e,emptyProject,fromFable,newSlide,makeCharacter,validateProject,removeSlide,filename} from './model.mjs?v=16';
+import {listWorks,putWork,getWork,deleteWork,readNotes,saveNotes} from './storage.mjs?v=16';
+import {mountPlayer,exportHtml} from './player.mjs?v=16';
 
 const initialPrompt=clone(promptState);
 const $=s=>document.querySelector(s);
 const main=$('#main');
 const state={work:null,tab:'plan',scene:0,line:-1,character:null,labFable:'esel',labStep:0,notes:readNotes(),saving:false,saveError:false,dirty:false,compactPreview:false};
 const confirmedDirections=new WeakSet();
+let tutorialGuide=null,tutorialGuideKey='';
 let saveTimer,toastTimer,renderVersion=0,confirmAction=null,saveChain=Promise.resolve(),assetTarget=null,stopPlayer=null;
 const date=ts=>new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short'}).format(ts);
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),4500);}
@@ -76,6 +78,7 @@ function renderStudioWelcome(){
 }
 function studioNav(){return `<div class="studio-header"><div><p class="eyebrow">03 / Slam-Atelier</p><h1>${e(state.work.project.fabelwelten.title)}</h1><p id="save-status" class="save-state"></p>${state.work.project.fabelwelten.tutorial?'<button class="text-link" data-action="tutorial-resume">Füllen-Tutorial öffnen →</button>':'<button class="text-link" data-action="start-tutorial">Tutorial zum Füllen →</button>'}</div><div class="actions"><button class="button secondary small" data-action="preview">Gesamte Fabel abspielen</button><button class="button small" data-action="download-project">Projektdatei ↓</button><button class="button secondary small" data-action="pdf-report">PDF-Bericht</button><button class="button secondary small" data-action="download-html">Spielbare HTML ↓</button><button class="button secondary small" data-action="download-pptx">PPTX-Storyboard ↓</button></div></div><div class="studio-steps" role="tablist" aria-label="Arbeitsschritte">${[['plan','Planen'],['text','Schreiben'],['characters','Figuren'],['backgrounds','Schauplätze'],['stage','Inszenieren'],['review','Textlupe'],['prompts','KI-Prompts'],['check','Abgabe prüfen']].map(([key,title],i)=>`<button role="tab" id="studio-tab-${key}" aria-controls="studio-panel" aria-selected="${state.tab===key}" tabindex="${state.tab===key?0:-1}" data-action="studio-tab" data-tab="${key}"><span aria-hidden="true">0${i+1}</span>${title}</button>`).join('')}</div>`;}
 function renderStudio(){
+  tutorialGuide?.dispose();tutorialGuide=null;
   if(!state.work){renderStudioWelcome();return;}
   const p=state.work.project,f=p.fabelwelten;
   let body='';
@@ -89,10 +92,10 @@ function renderStudio(){
   if(state.tab==='prompts')body=renderPromptBuilder(promptState)+(state.promptCharacter?'<div class="page-actions"><button class="button secondary" data-action="return-to-figure">Zurück zur Figur · Bilder hochladen</button></div>':'');
   if(state.tab==='review')body=`<section class="textlupe"><h2>Trägt die Geschichte deine Aussage?</h2><p class="meta">Prüfe selbst oder tauscht eure Texte. Die Häkchen dokumentieren deine Prüfung; sie sind keine automatische Bewertung.</p>${criteria.map(([key,label])=>`<label class="check-row"><input type="checkbox" data-check="${key}" ${f.checks[key]?'checked':''}><span>${label}</span></label>`).join('')}<div style="margin-top:28px">${field('Deine nächsten zwei Überarbeitungsschritte und deine Gestaltungsentscheidungen','reflection',f.reflection,'1. Ich überarbeite …\n2. Ich verändere …\n\nFür meine Inszenierung habe ich … gewählt, weil …',6)}</div>${partnerReview(f)}<div class="info-note"><strong>Publikumstest:</strong> Zeige deine Fabel ohne eingeblendete Moral. Welche Lehre erkennt die Partnergruppe? Stimmen Absicht und Wirkung überein?</div><div class="page-actions"><button class="button" data-action="studio-tab" data-tab="stage">Die Fabel inszenieren →</button><button class="button secondary" data-action="download-project">Arbeitsstand als Projektdatei sichern ↓</button></div></section>`;
   main.innerHTML=studioNav()+`<div class="studio-body" id="studio-panel" role="tabpanel" aria-label="${state.tab==='assessment'?'Bewertungsbogen':'Werkstattbereich'}">${body}</div>`;
-  if(state.tab==='stage')updateStagePreview();if(state.tab==='characters'){const list=$('.character-list'),selected=list?.querySelector('[aria-pressed=true]');if(selected)list.scrollTop=Math.max(0,selected.offsetTop-list.clientHeight+selected.offsetHeight);}reportSave();rememberWorkspace();if(state.tab==='check')checkStageBounds(p);
+  if(state.tab==='stage')updateStagePreview();if(state.tab==='characters'){const list=$('.character-list'),selected=list?.querySelector('[aria-pressed=true]');if(selected)list.scrollTop=Math.max(0,selected.offsetTop-list.clientHeight+selected.offsetHeight);}reportSave();rememberWorkspace();if(state.tab==='check')checkStageBounds(p);if(state.tab==='stage'&&f.tutorial&&!f.tutorial.paused&&!f.tutorial.completed){const key=state.work.id+':'+f.tutorial.step;tutorialGuide=mountTutorialGuide(main,p,{autoplay:key!==tutorialGuideKey,onNext:()=>main.querySelector('.tutorial-panel [data-action="tutorial-next"]')?.click()});tutorialGuideKey=key;}
 }
-function updateTutorialStatus(){const p=state.work?.project,t=p?.fabelwelten.tutorial;if(!t||t.completed||t.paused)return;const status=$('.tutorial-status');if(status)status.textContent=tutorialReady(p)?'Diesen Schritt hast du ausprobiert. Du kannst weitergehen.':'Probiere die beschriebene Aktion aus. „Hier zeigen“ führt dich zur passenden Stelle.';}
-function showTutorialTarget(){const t=state.work?.project.fabelwelten.tutorial,selector=tutorialSteps[t?.step]?.target,target=selector?main.querySelector(selector):null;main.querySelectorAll('.tutorial-target').forEach(el=>el.classList.remove('tutorial-target'));if(!target)return;const mark=target.closest('.field,.cast-check')||target;mark.classList.add('tutorial-target');if(target.tagName==='SUMMARY')target.closest('details').open=true;mark.scrollIntoView({block:'center',behavior:'smooth'});target.focus({preventScroll:true});}
+function updateTutorialStatus(){const p=state.work?.project,t=p?.fabelwelten.tutorial;if(!t||t.completed||t.paused)return;const status=$('.tutorial-status');if(status)status.textContent=tutorialReady(p)?'Diesen Schritt hast du ausprobiert. Du kannst weitergehen.':'Probiere die Aktion an der automatisch markierten Stelle aus.';tutorialGuide?.refresh();}
+function showTutorialTarget(){if(tutorialGuide){tutorialGuide.reveal();return;}const t=state.work?.project.fabelwelten.tutorial,selector=tutorialSteps[t?.step]?.target,target=selector?main.querySelector(selector):null;main.querySelectorAll('.tutorial-target').forEach(el=>el.classList.remove('tutorial-target'));if(!target)return;const mark=target.closest('.field,.cast-check')||target;mark.classList.add('tutorial-target');if(target.tagName==='SUMMARY')target.closest('details').open=true;mark.scrollIntoView({block:'center',behavior:'smooth'});target.focus({preventScroll:true});}
 function wordCount(s){return s.trim()?s.trim().split(/\s+/).length:0;}
 async function checkStageBounds(project){const version=renderVersion,host=$('.check-results');if(!host)return;const label=document.createElement('p');label.textContent='Bühnenränder werden geprüft …';host.append(label);try{const issues=await clippedActors(project);if(!host.isConnected||version!==renderVersion)return;label.remove();for(const issue of issues){const button=document.createElement('button');button.className='check-issue';button.dataset.action='go-boundary';button.dataset.index=String(issue.scene);button.textContent=issue.message+' →';host.append(button);}if(!issues.length){const ok=document.createElement('p');ok.className='meta';ok.textContent='Die sichtbaren Figuren bleiben innerhalb der Bühnenränder.';host.append(ok);}}catch{label.textContent='Die Bildprüfung konnte nicht abgeschlossen werden. Bitte die Szenen in der Vorschau prüfen.';}}
 function enableStageDrag(){
@@ -144,6 +147,7 @@ async function renderCollection(version){
   }catch{if(version!==renderVersion)return;main.innerHTML=head+`<div class="danger-note">Dein Browser erlaubt momentan keinen Zugriff auf die lokale Werkstattmappe. Du kannst im Atelier weiterarbeiten und deine Arbeit als Datei herunterladen.</div><div class="page-actions"><button class="button" data-action="new-project">Neue Fabel beginnen</button><button class="button secondary" data-action="import">Projektdatei öffnen</button></div>`;}
 }
 async function route(){
+  tutorialGuide?.dispose();tutorialGuide=null;tutorialGuideKey='';
   await flushSave();const version=++renderVersion;
   const [page='start',id]=location.hash.slice(1).split('/');
   document.querySelectorAll('.site-header nav a').forEach(a=>{if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -162,7 +166,7 @@ async function openProject(project,tab='plan'){
   await flushSave();state.work={id:uid(),updated:Date.now(),project:validateProject(project)};resumeProject(tab);changed();await flushSave();
   if(location.hash==='#atelier')renderStudio();else location.hash='atelier';
 }
-function showPlayer(project,options={}){const p=validateProject(project);stopPlayer?.();$('#player-heading').textContent=p.fabelwelten.title;stopPlayer=mountPlayer($('#player-root'),p,{cinematic:true,...options});document.body.classList.add('player-open');$('#player-dialog').showModal();}
+function showPlayer(project,options={}){tutorialGuide?.suspend?.();const p=validateProject(project);stopPlayer?.();$('#player-heading').textContent=p.fabelwelten.title;stopPlayer=mountPlayer($('#player-root'),p,{cinematic:true,...options});document.body.classList.add('player-open');$('#player-dialog').showModal();}
 $('#player-dialog').addEventListener('close',()=>{stopPlayer?.();stopPlayer=null;document.body.classList.remove('player-open');updateTutorialStatus();if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});});
 function confirm(title,copy,action,label='Entfernen') {$('#confirm-heading').textContent=title;$('#confirm-copy').textContent=copy;$('#confirm-yes')?.removeAttribute('disabled');$('#confirm-dialog [data-action="confirm-yes"]').textContent=label;confirmAction=action;$('#confirm-dialog').showModal();}
 document.addEventListener('click',async event=>{
@@ -210,7 +214,7 @@ document.addEventListener('click',async event=>{
     if(a==='add-contribution'){p.fabelwelten.contributions??=[];if(p.fabelwelten.contributions.length>=30)throw new Error('Maximal 30 Beiträge.');p.fabelwelten.contributions.push({name:'',task:'',reflection:''});changed();renderStudio();return;}
     if(a==='remove-contribution'){p.fabelwelten.contributions.splice(idx,1);changed();renderStudio();return;}
     if(a==='add-direction'){const l=s.dialogueLines[idx];l.stageDirections??=[];if(l.stageDirections.length>=19)throw new Error('Maximal 20 Regieänderungen pro Textstelle.');const used=new Set(directionsForLine(l).map(d=>d.characterId)),actor=s.charactersOnStage.find(c=>!used.has(c.characterId));if(!actor)throw new Error('Alle besetzten Figuren haben hier bereits eine Regie. Füge bei Bedarf eine weitere Figur zur Szene hinzu.');if(!l.stageDirection)l.stageDirection={characterId:actor.characterId};else l.stageDirections.push({characterId:actor.characterId});state.line=idx;changed();renderStudio();return;}
-    if(a==='tutorial-resume'){p.fabelwelten.tutorial.paused=false;p.fabelwelten.tutorial.completed=false;state.tab='stage';changed();renderStudio();return;}
+    if(a==='tutorial-resume'){tutorialGuideKey='';p.fabelwelten.tutorial.paused=false;p.fabelwelten.tutorial.completed=false;state.tab='stage';changed();renderStudio();return;}
     if(a==='tutorial-pause'){p.fabelwelten.tutorial.paused=true;changed();renderStudio();return;}
     if(a==='tutorial-example'){showPlayer(await illustratedProject(getFable('fuellen')));return;}
     if(a==='tutorial-text'){s.dialogueLines[0].text=getFable('fuellen').text[0].split('\n').slice(0,4).join('\n');state.line=0;changed();renderStudio();return;}
@@ -219,7 +223,7 @@ document.addEventListener('click',async event=>{
     if(a==='tutorial-next'||a==='tutorial-back'){const t=p.fabelwelten.tutorial;if(a==='tutorial-next'&&!tutorialReady(p)){toast('Probiere zuerst die beschriebene Aktion aus.');showTutorialTarget();return;}if(a==='tutorial-next'&&t.step===9){t.completed=true;changed();renderStudio();toast('Tutorial abgeschlossen. Deine Übung bleibt in „Meine Werke“.');return;}t.step=Math.max(0,Math.min(9,t.step+(a==='tutorial-back'?-1:1)));state.scene=t.step>=7&&p.slides.length>1?1:0;state.line=t.step===5?0:-1;changed();renderStudio();$('.tutorial-panel')?.scrollIntoView({block:'start'});return;}
     if(a==='studio-tab'){await flushSave();state.tab=button.dataset.tab;renderStudio();return;}
     if(a==='preview-scene'||a==='preview-from-line'){if(p.fabelwelten.tutorial?.step===6){p.fabelwelten.tutorial.previewed=true;changed();}await flushSave();const result=scenePreviewProject(p,state.scene,a==='preview-from-line'?Math.max(0,state.line):0);result.project.fabelwelten.title=p.fabelwelten.title+' · '+s.name;showPlayer(result.project,{startLine:result.startLine,endPrompt:'Ende dieser Szene. Entscheidungswege prüfst du in der Gesamtvorschau.'});return;}
-    if(a==='direction-confirm'){const line=s.dialogueLines[idx],slot=Number(button.dataset.regieSlot)||0,dir=slot?line.stageDirections?.[slot-1]:line.stageDirection;if(!dir)return;button.disabled=true;try{await flushSave();if(state.saveError){toast('Die Regie konnte nicht gespeichert werden. Bitte sichere die Projektdatei.');return;}confirmedDirections.add(dir);const details=button.closest('.line-direction');if(details?.isConnected){details.open=false;details.querySelector('summary').textContent='Regie für diese Dialogzeile · übernommen';details.querySelector('summary').focus({preventScroll:true});}toast('Regie übernommen.');}finally{button.disabled=false;}return;}
+    if(a==='direction-confirm'){const line=s.dialogueLines[idx],slot=Number(button.dataset.regieSlot)||0,dir=slot?line.stageDirections?.[slot-1]:line.stageDirection;if(!dir)return;button.disabled=true;try{await flushSave();if(state.saveError){toast('Die Regie konnte nicht gespeichert werden. Bitte sichere die Projektdatei.');return;}confirmedDirections.add(dir);const details=button.closest('.line-direction');if(details?.isConnected){details.open=false;details.querySelector('summary').textContent='Regie für diese Dialogzeile · übernommen';details.querySelector('summary').focus({preventScroll:true});}toast('Regie übernommen.');if(p.fabelwelten.tutorial?.step===5)tutorialGuide?.reveal();}finally{button.disabled=false;}return;}
     if(a==='figure-prompt'){const c=p.characters.find(c=>c.id===button.dataset.id);if(!c)return;promptState.mode='figure';promptState.subject=c.name;promptState.category=/^(zeus|treiber|reiter|hofmann|fuerst)-/.test(c.id)?'Mensch':'Tier';promptState.details=c.description||'';promptState.variant='all';promptState.manual=null;state.promptCharacter=c.id;state.tab='prompts';renderStudio();scrollTo(0,0);return;}
     if(a==='return-to-figure'){state.character=state.promptCharacter;state.tab='characters';renderStudio();scrollTo(0,0);return;}
     if(a==='direction-reset'){const l=s.dialogueLines[idx],d=Number(button.dataset.regieSlot)?l.stageDirections[Number(button.dataset.regieSlot)-1]:l.stageDirection;confirmedDirections.delete(d);delete d[button.dataset.key];state.line=idx;changed();renderStudio();return;}

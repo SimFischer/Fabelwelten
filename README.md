@@ -1,5 +1,13 @@
 # Fabelwelten
 
+## Stand 16 · visuell geführtes Mitmach-Tutorial
+
+Jeder der zehn Schritte enthält eine kurze stumme MP4-Demonstration mit bewegtem Zeiger und Tippmarkierungen. Die Clips zeigen die tatsächlichen Bedienelemente und Zustandswechsel des Editors. Sie können wiederholt, pausiert oder zugunsten des direkten Ausprobierens geschlossen werden. Danach führt die Ansicht zum automatisch hervorgehobenen Bedienelement.
+
+Die Markierung reagiert auf die Eingaben. Im Regieschritt wandert sie vom Öffnen über die Figurenwahl und Ausdrucksänderung zur Bestätigung. Erfolgreich ausgeführte Aktionen erhalten direkt an der Stelle eine Rückmeldung mit einer Weiter-Schaltfläche. Die Übung bleibt eine Arbeit am echten Projekt; die Videos führen keine Aktionen am Schülerprojekt aus.
+
+Die Hinweise stehen im normalen Seitenfluss. Die Bühnenvorschau wird dadurch nicht wieder fixiert. Bei reduzierter Bewegung werden die Clips nicht automatisch gestartet und die Markierungen bleiben statisch. Die Videos sind Website-Ressourcen und werden nicht in die Projektdateien eingebettet.
+
 ## Stand 15 · Rückmeldungen vom iPad
 
 - Die Bühnenvorschau scrollt auf allen Bildschirmgrößen mit der Seite und bleibt nicht über den Eingabefeldern stehen.
