@@ -1,3 +1,7 @@
+# Stand 17 – scharfe Tutorial-Aufnahmen
+
+Alle zehn Clips und Vorschaubilder neu in 1920 × 1200 Pixeln erstellt. Die Aufnahmeansicht lässt Regie-Pfeilen und Feldern eigene Innenabstände, blendet temporäre Hinweise aus und bewahrt das Seitenverhältnis der Editoraufnahme.
+
 # Fabelwelten
 
 ## Stand 16 · visuell geführtes Mitmach-Tutorial
