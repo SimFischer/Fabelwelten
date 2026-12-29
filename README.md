@@ -1,5 +1,13 @@
 # Fabelwelten
 
+## Stand 15 · Rückmeldungen vom iPad
+
+- Die Bühnenvorschau scrollt auf allen Bildschirmgrößen mit der Seite und bleibt nicht über den Eingabefeldern stehen.
+- Die MB-Anzeige wurde entfernt. Mitgelieferte Figuren und die früher aus einem Bildbogen zusammengesetzten Hintergründe liegen nun als vorbereitete Einzeldateien vor. Beim Öffnen werden sie nicht mehr browserabhängig neu kodiert. Das Projektformat bleibt eine eigenständige JSON-Datei mit eingebetteten Bildern; dieselbe Figur wird in mehreren Szenen über ihre Kennung wiederverwendet.
+- Ein Mitmach-Tutorial baut „Das Füllen“ in zehn Schritten auf, vom Schauplatz über Figur, Spiegelung und Regie bis zur Konfliktszene mit Zaum. Es erstellt eine eigene Übungskopie. Pause, Fortsetzen und ein Blick auf das vollständige Beispiel sind möglich.
+- Wärmere Eingabefelder und einheitliche aktive Zustände; native blaue iPad-Schaltflächentexte werden durch die vorhandenen Braun-/Ockertöne ersetzt.
+- Projektdateien speichern jetzt zusätzlich den Arbeitsbereich, die ausgewählte Szene/Dialogzeile/Figur, die Bildprompt-Eingaben und den Tutorial-Fortschritt. Beim Import oder Öffnen eines gespeicherten Werkes wird dieser Zustand wiederhergestellt. Ältere Dateien ohne diese Angaben bleiben lesbar.
+
 ## Stand 12 · vollständiger Arbeits- und Abgabeweg
 
 - **Abgabe prüfen:** offene Planung, fehlende Bilder und Begründungen, leere Texte, widersprüchliche Enden, Erreichbarkeit und Bühnenränder. Hinweise lassen sich direkt im passenden Arbeitsschritt öffnen.

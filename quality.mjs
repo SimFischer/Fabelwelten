@@ -1,6 +1,6 @@
-import {clone,validateProject} from './model.mjs?v=14';
-import {directionsForLine} from './staging.mjs?v=14';
-import {missingSprite} from './characters.mjs?v=14';
+import {clone,validateProject} from './model.mjs?v=15';
+import {directionsForLine} from './staging.mjs?v=15';
+import {missingSprite} from './characters.mjs?v=15';
 export const MAX_PROJECT_BYTES=35*1024*1024;
 export const projectBytes=p=>new TextEncoder().encode(JSON.stringify(p)).length;
 export const sizeLabel=n=>(n/1024/1024).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' MB';
@@ -15,6 +15,6 @@ export function inspectProject(p){const issues=[],add=(message,scene=null,tab='s
  for(const c of p.characters.filter(c=>used.chars.has(c.id)))if(!c.traits?.trim()||!c.humanMeaning?.trim()||!c.choiceReason?.trim())add('Die Eigenschaften, menschliche Bedeutung oder Tierwahl bei „'+c.name+'“ sind noch nicht vollständig begründet.',null,'characters','warning',c.id);
  if(!p.fabelwelten.reflection?.trim())add('Deine Reflexion fehlt noch.',null,'review');
  return {issues,bytes,reachable:seen.size};}
-export function projectDownload(p){const q=validateProject(p),json=JSON.stringify(q);if(projectBytes(q)>MAX_PROJECT_BYTES)throw new Error('Das Projekt überschreitet 35 MB. Öffne „Abgabe prüfen“ und verkleinere zuerst die Bilder.');return json;}
+export function projectDownload(p){const q=validateProject(p),json=JSON.stringify(q);if(projectBytes(q)>MAX_PROJECT_BYTES)throw new Error('Das Projekt enthält sehr große Bilder. Öffne „Abgabe prüfen“ und verkleinere zuerst die Bilder.');return json;}
 export function pruneUnused(p){const q=clone(p),used=usedAssets(q);q.characters=q.characters.filter(c=>used.chars.has(c.id));q.backgrounds=q.backgrounds.filter(b=>used.backgrounds.has(b.id));for(const c of q.characters){const keys=used.chars.get(c.id);if(!Object.keys(c.sprites).some(k=>keys.has(k))&&Object.keys(c.sprites).length)keys.add(Object.keys(c.sprites)[0]);c.sprites=Object.fromEntries(Object.entries(c.sprites).filter(([key])=>keys.has(key)));}return q;}
 export async function compressProject(p){const q=clone(p),cache=new Map();async function image(uri){if(!cache.has(uri))cache.set(uri,(async()=>{const im=new Image();im.src=uri;await im.decode();const ratio=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*ratio));c.height=Math.max(1,Math.round(im.height*ratio));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const next=c.toDataURL('image/webp',.88);return next.length<uri.length?next:uri;})());return cache.get(uri);}for(const c of q.characters)for(const key of Object.keys(c.sprites))c.sprites[key]=await image(c.sprites[key]);for(const b of q.backgrounds)b.imageDataUrl=await image(b.imageDataUrl);return q;}
