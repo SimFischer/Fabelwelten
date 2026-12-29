@@ -1,8 +1,9 @@
-import {applyExample} from './examples.mjs?v=18';
-import {fromFable} from './model.mjs?v=18';
-import {dataSvg} from './assets.mjs?v=18';
-import {art as legacyArt} from './art/manifest.mjs?v=18';
-import {builtinImages,builtinSprites,builtinBackgrounds} from './builtin-art.mjs?v=18';
+import {repairArtwork} from './repair-artwork.mjs?v=19';
+import {applyExample} from './examples.mjs?v=19';
+import {fromFable} from './model.mjs?v=19';
+import {dataSvg} from './assets.mjs?v=19';
+import {art as legacyArt} from './art/manifest.mjs?v=19';
+import {builtinImages,builtinSprites,builtinBackgrounds} from './builtin-art.mjs?v=19';
 const art={...legacyArt,...builtinImages};
 const cache=new Map();
 async function imageData(id){
@@ -29,3 +30,5 @@ export async function illustratedProject(fable){
 
 let libraryPromise;
 async function spriteLibrary(){return libraryPromise??=Promise.all(Object.entries(builtinSprites).map(async([kind,set])=>[kind,Object.fromEntries(await Promise.all(Object.entries(set).map(async([emotion,id])=>[emotion,await imageData(id)])))])).then(Object.fromEntries).catch(error=>{libraryPromise=null;throw error;});}
+
+export async function repairBuiltinArtwork(project){return repairArtwork(project,imageData);}

@@ -1,19 +1,19 @@
-import {mountTutorialGuide} from './tutorial-guide.mjs?v=18';
-import {tutorialPanel,tutorialSteps,tutorialReady,startTutorial,addTutorialConflict} from './tutorial.mjs?v=18';
-import {captureWorkspace,restoreWorkspace} from './workspace.mjs?v=18';
-import {exportStoryboard} from './storyboard.mjs?v=18';
-import {writingHelp,partnerReview,backgroundManager,checkView,assessmentView,clippedActors} from './authoring.mjs?v=18';
-import {inspectProject,projectDownload,projectBytes,sizeLabel,stageText,pruneUnused,compressProject,MAX_PROJECT_BYTES} from './quality.mjs?v=18';
-import {reportHtml,assessmentReportHtml} from './report.mjs?v=18';
-import {addCharacter,duplicateCharacter,removeCharacter,addExpression,renameExpression,removeExpression,renderCharacterManager} from './characters.mjs?v=18';
-import {actorsAtLine,scenePreviewProject,directionsForLine} from './staging.mjs?v=18';
-import {promptState, renderPromptBuilder, makePrompt, selectedEmotions} from './prompts.mjs?v=18';
-import {illustratedProject, illustratedDefaults, coverArt, heroArt} from './illustrations.mjs?v=18';
-import {animals,expressions,animalSvg,backgroundSvg,dataSvg,heroSvg} from './assets.mjs?v=18';
-import {fables,getFable,criteria} from './data.mjs?v=18';
-import {uid,clone,escapeHtml as e,emptyProject,fromFable,newSlide,makeCharacter,validateProject,removeSlide,filename} from './model.mjs?v=18';
-import {listWorks,putWork,getWork,deleteWork,readNotes,saveNotes} from './storage.mjs?v=18';
-import {mountPlayer,exportHtml} from './player.mjs?v=18';
+import {mountTutorialGuide} from './tutorial-guide.mjs?v=19';
+import {tutorialPanel,tutorialSteps,tutorialReady,startTutorial,addTutorialConflict} from './tutorial.mjs?v=19';
+import {captureWorkspace,restoreWorkspace} from './workspace.mjs?v=19';
+import {exportStoryboard} from './storyboard.mjs?v=19';
+import {writingHelp,partnerReview,backgroundManager,checkView,assessmentView,clippedActors} from './authoring.mjs?v=19';
+import {inspectProject,projectDownload,projectBytes,sizeLabel,stageText,pruneUnused,compressProject,MAX_PROJECT_BYTES} from './quality.mjs?v=19';
+import {reportHtml,assessmentReportHtml} from './report.mjs?v=19';
+import {addCharacter,duplicateCharacter,removeCharacter,addExpression,renameExpression,removeExpression,renderCharacterManager} from './characters.mjs?v=19';
+import {actorsAtLine,scenePreviewProject,directionsForLine} from './staging.mjs?v=19';
+import {promptState, renderPromptBuilder, makePrompt, selectedEmotions} from './prompts.mjs?v=19';
+import {illustratedProject, illustratedDefaults, repairBuiltinArtwork, coverArt, heroArt} from './illustrations.mjs?v=19';
+import {animals,expressions,animalSvg,backgroundSvg,dataSvg,heroSvg} from './assets.mjs?v=19';
+import {fables,getFable,criteria} from './data.mjs?v=19';
+import {uid,clone,escapeHtml as e,emptyProject,fromFable,newSlide,makeCharacter,validateProject,removeSlide,filename} from './model.mjs?v=19';
+import {listWorks,putWork,getWork,deleteWork,readNotes,saveNotes} from './storage.mjs?v=19';
+import {mountPlayer,exportHtml} from './player.mjs?v=19';
 
 const initialPrompt=clone(promptState);
 const $=s=>document.querySelector(s);
@@ -163,7 +163,7 @@ async function route(){
   window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true});
 }
 async function openProject(project,tab='plan'){
-  await flushSave();state.work={id:uid(),updated:Date.now(),project:validateProject(project)};resumeProject(tab);changed();await flushSave();
+  await flushSave();state.work={id:uid(),updated:Date.now(),project:validateProject(project)};await repairBuiltinArtwork(state.work.project);resumeProject(tab);changed();await flushSave();
   if(location.hash==='#atelier')renderStudio();else location.hash='atelier';
 }
 function showPlayer(project,options={}){const tutorial=state.work?.project.fabelwelten.tutorial,editing=location.hash.startsWith('#atelier')&&!!state.work;const returnLabel=editing&&tutorial&&!tutorial.paused&&!tutorial.completed?'Zurück zum Tutorial':editing?'Zurück zum Editor':location.hash.startsWith('#sammlung')?'Zurück zu meinen Werken':'Zurück zur Fabelbühne';const p=validateProject(project);stopPlayer?.();$('#player-heading').textContent=p.fabelwelten.title;stopPlayer=mountPlayer($('#player-root'),p,{cinematic:true,returnLabel,onReturn:()=>{$('#player-dialog').close();if(returnLabel==='Zurück zur Fabelbühne')location.hash='#buehne';},...options});document.body.classList.add('player-open');$('#player-dialog').showModal();}
@@ -190,8 +190,8 @@ document.addEventListener('click',async event=>{
     if(a==='close-player'){$('#player-dialog').close();return;}
     if(a==='confirm-cancel'){$('#confirm-dialog').close();confirmAction=null;return;}
     if(a==='confirm-yes'){const action=confirmAction;confirmAction=null;$('#confirm-dialog').close();await action?.();return;}
-    if(a==='open-work'){await flushSave();const work=await getWork(button.dataset.id);if(!work)throw new Error('Das Werk wurde nicht gefunden.');state.work={...work,project:validateProject(work.project)};resumeProject();state.saveError=false;location.hash='atelier';return;}
-    if(a==='play-work'){const work=await getWork(button.dataset.id);if(!work)throw new Error('Das Werk wurde nicht gefunden.');showPlayer(work.project);return;}
+    if(a==='open-work'){await flushSave();const work=await getWork(button.dataset.id);if(!work)throw new Error('Das Werk wurde nicht gefunden.');state.work={...work,project:validateProject(work.project)};const repaired=await repairBuiltinArtwork(state.work.project);resumeProject();state.saveError=false;if(repaired)changed();location.hash='atelier';return;}
+    if(a==='play-work'){const work=await getWork(button.dataset.id);if(!work)throw new Error('Das Werk wurde nicht gefunden.');await repairBuiltinArtwork(work.project);showPlayer(work.project);return;}
     if(a==='delete-work'){confirm('Werk vom Gerät entfernen?','Lade vorher eine Projektdatei herunter, wenn du das Werk behalten möchtest. Eine abgegebene oder heruntergeladene Datei bleibt erhalten.',async()=>{await deleteWork(button.dataset.id);if(state.work?.id===button.dataset.id)state.work=null;await route();toast('Werk aus diesem Browser entfernt.');});return;}
     if(a==='lab-fable'){state.labFable=button.dataset.id;state.labStep=0;if(location.hash!==`#labor/${state.labFable}`)location.hash=`labor/${state.labFable}`;else renderLab();return;}
     if(a==='lab-step'||a==='lab-next'){state.labStep=a==='lab-step'?idx:Math.min(3,state.labStep+1);renderLab();$('#lab-panel').scrollIntoView({block:'start'});return;}

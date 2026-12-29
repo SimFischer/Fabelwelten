@@ -1,6 +1,6 @@
-import {escapeHtml as e,clone,newSlide} from './model.mjs?v=18';
-import {getFable} from './data.mjs?v=18';
-import {directionsForLine} from './staging.mjs?v=18';
+import {escapeHtml as e,clone,newSlide} from './model.mjs?v=19';
+import {getFable} from './data.mjs?v=19';
+import {directionsForLine} from './staging.mjs?v=19';
 export const tutorialSteps=[
  {title:'Der Schauplatz',text:'Wir bauen den Anfang von „Das Füllen“. Wähle rechts unter „Schauplatz“ den Hintergrund „Offene Weide“. Er ist das Bühnenbild; die Figuren stellst du anschließend unabhängig davon auf die Bühne.',target:'[data-scene="backgroundId"]'},
  {title:'Das Füllen tritt auf',text:'Aktiviere rechts bei den Figuren „Das Füllen“. Damit stellst du die Figur auf die Bühne. Ihre Ausdrücke gehören zur gleichen Figur.',target:'[data-cast="pferd-2"]'},

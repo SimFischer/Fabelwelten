@@ -1,6 +1,6 @@
-import {normalizeWorkspace,normalizeImagePrompt} from './workspace.mjs?v=18';
-import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=18';
-import {criteria} from './data.mjs?v=18';
+import {normalizeWorkspace,normalizeImagePrompt} from './workspace.mjs?v=19';
+import {animals,expressions,animalSvg,backgroundSvg,dataSvg,settings} from './assets.mjs?v=19';
+import {criteria} from './data.mjs?v=19';
 export const uid = () => globalThis.crypto?.randomUUID?.() || `fw-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export const clone = obj => JSON.parse(JSON.stringify(obj));
 export const escapeHtml = str => String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

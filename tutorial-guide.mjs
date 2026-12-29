@@ -1,5 +1,5 @@
-import {tutorialReady} from './tutorial.mjs?v=18';
-import {directionsForLine} from './staging.mjs?v=18';
+import {tutorialReady} from './tutorial.mjs?v=19';
+import {directionsForLine} from './staging.mjs?v=19';
 export function guideTarget(p,root){const step=p.fabelwelten.tutorial?.step,line=p.slides[0]?.dialogueLines[0],ready=tutorialReady(p);const rows=[
  ['[data-scene="backgroundId"]','Tippe hier und wähle „Offene Weide“.'],
  ['[data-cast="pferd-2"]','Tippe auf das Kästchen: Das Füllen erscheint auf der Bühne.'],

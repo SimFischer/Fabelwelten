@@ -1,0 +1,22 @@
+{
+  "source": "art/sprites-support.webp",
+  "sourceSize": [1265, 1244],
+  "canvas": [600, 720],
+  "innerSize": [480, 576],
+  "footBaseline": 648,
+  "sourcePadding": 5,
+  "sprites": {
+    "wolf-neutral": [58, 298, 299, 599],
+    "wolf-sad": [332, 335, 608, 593],
+    "wolf-happy": [678, 301, 928, 602],
+    "wolf-angry": [956, 352, 1240, 597],
+    "eule-neutral": [73, 612, 244, 885],
+    "eule-sad": [358, 631, 540, 884],
+    "eule-happy": [652, 614, 924, 884],
+    "eule-angry": [950, 628, 1235, 886],
+    "loewe-neutral": [18, 900, 303, 1227],
+    "loewe-sad": [335, 933, 591, 1225],
+    "loewe-happy": [609, 903, 858, 1228],
+    "loewe-angry": [927, 914, 1252, 1229]
+  }
+}
