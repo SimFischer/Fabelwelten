@@ -1,6 +1,6 @@
-import {directionsForLine} from './staging.mjs?v=17';
-import {uid,clone,escapeHtml as e} from './model.mjs?v=17';
-import {expressions,dataSvg} from './assets.mjs?v=17';
+import {directionsForLine} from './staging.mjs?v=18';
+import {uid,clone,escapeHtml as e} from './model.mjs?v=18';
+import {expressions,dataSvg} from './assets.mjs?v=18';
 export const missingSprite=dataSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360"><circle cx="150" cy="95" r="47" fill="#bcb7ac"/><path d="M65 300V230a85 85 0 0 1 170 0v70" fill="#bcb7ac"/><text x="150" y="340" text-anchor="middle" font-size="20" fill="#5a666e">Bild fehlt</text></svg>');
 export function addCharacter(p){if(p.characters.length>=60)throw new Error('Maximal 60 Figuren pro Projekt.');const c={id:uid(),name:'Neue Figur',color:'#6e7f6a',description:'',sprites:{neutral:missingSprite}};p.characters.push(c);return c.id;}
 export function duplicateCharacter(p,id){if(p.characters.length>=60)throw new Error('Maximal 60 Figuren pro Projekt.');const c=clone(p.characters.find(c=>c.id===id));c.id=uid();c.name+=' – Kopie';p.characters.push(c);return c.id;}

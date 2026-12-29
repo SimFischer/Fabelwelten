@@ -1,3 +1,7 @@
+# Stand 18 – Mitmach-Tutorial ohne Videos
+
+Die direkte Schrittführung ersetzt die Videos. Einheitliche Schauplatznamen, normale Feldanordnung mit Hinweisen oberhalb, sichtbarer Erzählertext und ausführliche Regiehilfe erklären die Bedienung. Die zweite Szene übernimmt zunächst den bisherigen Hintergrund; erst die eigene Auswahl „Auf dem Stallhof“ schließt den Schritt ab. Am Ende des Players führt ein beschrifteter Button zum Tutorial, Editor oder zur Fabelbühne zurück.
+
 # Stand 17 – scharfe Tutorial-Aufnahmen
 
 Alle zehn Clips und Vorschaubilder neu in 1920 × 1200 Pixeln erstellt. Die Aufnahmeansicht lässt Regie-Pfeilen und Feldern eigene Innenabstände, blendet temporäre Hinweise aus und bewahrt das Seitenverhältnis der Editoraufnahme.
